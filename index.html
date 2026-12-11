@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f1e8">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("wt3_theme");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<meta name="description" content="상장폐지 날, 2009년으로 회귀했다 — 1~3화 각 20컷(총 60컷) 공개. 상장폐지로 8억을 잃은 밤, 그는 2009년 3월 9일로 돌아왔다. 코스피가 마지막으로 밀린 날, 아무도 사지 않을 때 그는 샀다.">
+<title>상장폐지 날, 2009년으로 회귀했다</title>
+<style>
+  /* ── tokens ───────────────────────────────────────────── */
+  :root{
+    --paper:#f4f1e8;
+    --paper-2:#e9e5d8;
+    --card:#fffdf7;
+    --card-2:#f7f3e8;
+    --ink:#17181c;
+    --ink-2:#5c5f68;
+    --ink-3:#888b93;
+    --line:#dcd6c5;
+    --line-strong:#c6bda7;
+    --accent:#c0392b;
+    --accent-2:#e4703f;
+    --accent-ink:#4c1108;
+    --cta-ink:#fff8f2;
+    --up:#1f8a5b;
+    --down:#c0392b;
+    --board:#0d1014;
+    --board-ink:#ffb43c;
+    --heart:#ff3d5e;
+    --cap-bg:rgba(13,15,23,.8);
+    --think-bg:#f2ece0;
+    --shadow:0 18px 50px -24px rgba(40,32,12,.45);
+    --font-mono:"JetBrains Mono","DSEG7 Classic",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --font-read:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --font-display:"Black Han Sans","Jua",var(--font-read);
+    --font-bubble:"Jua","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --paper:#0b0c10;
+    --paper-2:#11131a;
+    --card:#161a22;
+    --card-2:#1b202a;
+    --ink:#eceef4;
+    --ink-2:#a2a8b6;
+    --ink-3:#767d8b;
+    --line:#262b36;
+    --line-strong:#3a4250;
+    --accent:#e2664c;
+    --accent-2:#f0926f;
+    --accent-ink:#2a0d06;
+    --cta-ink:#1b0906;
+    --up:#4fc98d;
+    --down:#ef6a5c;
+    --board:#080a0d;
+    --board-ink:#ffc46a;
+    --cap-bg:rgba(8,9,14,.82);
+    --think-bg:#1e232d;
+    --shadow:0 18px 50px -24px rgba(0,0,0,.8);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-read);
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  [hidden]{display:none !important}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ── reading progress ─────────────────────────────────── */
+  .progress{
+    position:fixed;inset:0 0 auto 0;height:2px;z-index:60;
+    background:color-mix(in srgb,var(--line) 60%,transparent);
+  }
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+  /* ── top bar ──────────────────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    background:color-mix(in srgb,var(--paper) 92%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+    padding:9px clamp(10px,3vw,22px);
+    padding-top:calc(9px + env(safe-area-inset-top));
+  }
+  .icon-btn{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:38px;height:38px;min-width:0;
+    border:0;border-radius:50%;background:transparent;color:var(--ink-2);
+    transition:background .18s ease,color .18s ease;
+  }
+  .icon-btn:hover{background:var(--paper-2);color:var(--ink)}
+  .icon-btn svg{width:20px;height:20px}
+  .thumb{
+    flex:0 0 auto;width:36px;height:48px;border-radius:6px;
+    object-fit:cover;object-position:50% 30%;
+    border:1px solid var(--line-strong);
+    box-shadow:0 3px 10px -4px rgba(0,0,0,.4);
+  }
+  .tb-text{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .tb-series{
+    font-family:var(--font-display);font-size:16px;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tb-sub{
+    font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tb-actions{margin-left:auto;display:flex;gap:2px;min-width:0}
+
+  /* ── 전광판 ticker ─────────────────────────────────────── */
+  .ticker{
+    background:var(--board);color:#f2f4f7;
+    border-bottom:1px solid #000;
+    box-shadow:inset 0 -1px 0 rgba(255,255,255,.06);
+  }
+  .ticker-in{
+    max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+    padding:6px clamp(10px,3vw,22px);
+    font-family:var(--font-mono);font-size:11.5px;font-weight:700;
+    letter-spacing:.02em;white-space:nowrap;overflow:hidden;
+  }
+  .ticker .tk-k{color:#8b93a1;font-size:10px;letter-spacing:.08em}
+  .ticker .tk-close{color:var(--board-ink);font-size:13.5px;font-weight:800;text-shadow:0 0 12px color-mix(in srgb,var(--board-ink) 45%,transparent)}
+  .ticker .tk-up{color:var(--up);font-size:10.5px;font-weight:800}
+  :root[data-theme="dark"] .ticker .tk-up{color:#4fc98d}
+  .ticker .tk-low{color:#7e8794;font-size:10.5px;margin-left:auto;text-overflow:ellipsis;overflow:hidden}
+  .btn-save{
+    display:none;align-items:center;gap:6px;height:34px;padding:0 14px;
+    border-radius:999px;border:1.5px solid var(--line-strong);background:var(--card);
+    font-size:13px;font-weight:700;color:var(--ink-2);
+    transition:color .18s ease,border-color .18s ease,background .18s ease;
+  }
+  .btn-save.is-on{color:var(--accent);border-color:var(--accent)}
+  .btn-save.is-on svg{fill:currentColor}
+
+  /* ── shell / episode head ─────────────────────────────── */
+  main{display:block}
+  .wrap{max-width:760px;margin:0 auto;padding:0}
+  .ep-head{padding:22px clamp(16px,4.5vw,26px) 20px}
+  .ep-grid{display:flex;gap:20px;align-items:flex-start}
+  .ep-cover{display:none}
+  .ep-cover img{
+    width:132px;height:176px;object-fit:cover;object-position:50% 35%;
+    border-radius:10px;border:1px solid var(--line-strong);
+    box-shadow:var(--shadow);
+  }
+  .ep-main{min-width:0;flex:1 1 auto}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;font-weight:800;letter-spacing:.04em;
+    padding:4px 8px;border-radius:5px;
+    background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line);
+  }
+  .badge.ep{background:var(--ink);color:var(--paper);border-color:transparent;letter-spacing:.08em}
+  .badge.free{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  :root[data-theme="dark"] .badge.free{color:var(--accent-2)}
+  .badge.ongoing{color:#2f7a52;background:color-mix(in srgb,#3fa06a 16%,transparent);border-color:color-mix(in srgb,#3fa06a 30%,transparent)}
+  :root[data-theme="dark"] .badge.ongoing{color:#7fd6a6}
+  h1{
+    margin:0 0 8px;
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(23px,6vw,32px);line-height:1.28;letter-spacing:-.025em;
+    word-break:keep-all;
+  }
+  .byline{margin:0;font-size:12.5px;color:var(--ink-3);font-weight:600}
+  .byline b{color:var(--ink-2);font-weight:700}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+    margin-top:12px;font-size:12.5px;color:var(--ink-2);font-weight:600;
+  }
+  .stats .star{color:var(--accent);font-weight:800}
+  .stats .dot{width:2px;height:2px;border-radius:50%;background:var(--line-strong)}
+
+  /* episode selector */
+  .ep-pick{position:relative;margin-top:18px}
+  .ep-pick-btn{
+    width:100%;display:flex;align-items:center;gap:10px;
+    padding:12px 14px;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--card);
+    text-align:left;box-shadow:0 1px 0 rgba(0,0,0,.03);
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .ep-pick-btn:hover{border-color:var(--line-strong)}
+  .ep-pick-btn .pk-k{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);display:block;line-height:1.4}
+  .ep-pick-btn .pk-t{
+    display:block;min-width:0;font-size:14px;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ep-pick-btn .pk-txt{min-width:0;flex:1 1 auto}
+  .ep-pick-btn svg{width:18px;height:18px;flex:0 0 auto;color:var(--ink-3);transition:transform .2s ease}
+  .ep-pick-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .ep-menu{
+    margin-top:8px;padding:6px;border-radius:14px;
+    max-height:min(58vh,480px);overflow-y:auto;overscroll-behavior:contain;
+    border:1.5px solid var(--line);background:var(--card);
+    box-shadow:var(--shadow);
+    animation:drop .18s ease-out;
+  }
+  @keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .ep-item{
+    display:flex;align-items:center;gap:10px;width:100%;
+    padding:11px 10px;border:0;border-radius:10px;background:transparent;text-align:left;
+  }
+  .ep-item + .ep-item{margin-top:2px}
+  .ep-item .n{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;background:var(--paper-2);color:var(--ink-2);
+  }
+  .ep-item .t{min-width:0;flex:1 1 auto;font-size:13.5px;font-weight:600;line-height:1.45}
+  .ep-item .t small{display:block;font-size:11px;color:var(--ink-3);font-weight:600}
+  .ep-item[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .ep-item[aria-current="true"] .n{background:var(--ink);color:var(--paper)}
+  .ep-item[disabled]{cursor:not-allowed;opacity:.62}
+  .ep-item[disabled] .n{background:transparent;border:1.5px dashed var(--line-strong)}
+  .ep-item .now{
+    display:none;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--accent-ink);
+    background:color-mix(in srgb,var(--accent) 26%,transparent);
+    padding:3px 7px;border-radius:5px;
+  }
+  .ep-item[aria-current="true"] .now{display:inline-flex}
+  :root[data-theme="dark"] .ep-item .now{color:var(--accent-2)}
+  .ep-menu .note{margin:6px 8px 4px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+
+  /* ── reader ───────────────────────────────────────────── */
+  .reader{background:var(--paper-2)}
+  .panel{margin:0;position:relative}
+  .art{position:relative;overflow:hidden;background:var(--paper-2)}
+  .art img{width:100%;height:auto;aspect-ratio:1086/1448;object-fit:cover}
+  .narration{
+    position:absolute;left:clamp(12px,3vw,20px);top:clamp(12px,3vw,20px);
+    max-width:min(80%,330px);margin:0;
+    padding:10px 13px 10px 15px;border-radius:6px;
+    border-left:3px solid var(--accent);
+    background:var(--cap-bg);color:#fff;
+    font-size:clamp(12.5px,3.3vw,14.5px);font-weight:600;line-height:1.6;
+    letter-spacing:-.005em;word-break:keep-all;
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+  }
+  .narration b{color:var(--accent-2);font-weight:800}
+  .sfx{
+    position:absolute;right:8%;top:14%;
+    font-family:var(--font-display);font-size:clamp(30px,10vw,58px);
+    line-height:1;color:#fff;letter-spacing:.02em;
+    text-shadow:0 2px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.45);
+    transform:rotate(-9deg);opacity:.95;pointer-events:none;
+  }
+  .sfx.small{font-size:clamp(22px,7vw,42px);right:12%;top:auto;bottom:16%}
+  .sfx.mid{right:5%;top:47%;bottom:auto;transform:rotate(-8deg)}
+  .phone-chip{
+    position:absolute;right:clamp(12px,3vw,22px);bottom:clamp(14px,3.2vw,24px);
+    width:min(58%,230px);padding:10px 12px;border-radius:14px;
+    background:rgba(255,255,255,.94);color:#111;
+    box-shadow:0 10px 26px -8px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.06);
+    font-weight:700;line-height:1.35;
+    animation:chipin .5s .15s ease-out both;
+  }
+  @keyframes chipin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+  .phone-chip .pc-k{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.08em;color:#8a8f99;font-weight:800}
+  .phone-chip .pc-k::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff8a3d}
+  .phone-chip strong{display:block;font-size:15.5px;letter-spacing:-.01em;margin-top:2px}
+  .phone-chip .pc-s{display:block;font-size:11px;color:#7a7f89;font-weight:600}
+
+  .say{
+    display:flex;flex-direction:column;gap:11px;
+    padding:18px clamp(16px,4.5vw,28px) 26px;
+    background:var(--paper);
+  }
+  .panel + .panel .art{border-top:1px solid var(--line)}
+  .bubble{
+    position:relative;margin:0;max-width:84%;
+    padding:11px 16px;border-radius:16px;
+    border:1.5px solid var(--line-strong);
+    background:var(--card);color:var(--ink);
+    font-family:var(--font-bubble);font-size:clamp(15px,4.2vw,18px);
+    line-height:1.5;letter-spacing:-.01em;word-break:keep-all;
+    box-shadow:0 2px 0 color-mix(in srgb,var(--line-strong) 40%,transparent);
+  }
+  .bubble::before,.bubble::after{
+    content:"";position:absolute;width:0;height:0;border-style:solid;border-color:transparent;
+  }
+  .bubble::before{top:-9px;border-width:0 8px 10px;border-bottom-color:var(--line-strong)}
+  .bubble::after{top:-7px;border-width:0 7px 12px;border-bottom-color:var(--card)}
+  .bubble .who{
+    display:block;margin-bottom:2px;
+    font-family:var(--font-read);font-size:10.5px;font-weight:800;letter-spacing:.02em;
+    color:var(--accent);line-height:1.2;
+  }
+  .bubble.left{align-self:flex-start;border-top-left-radius:5px}
+  .bubble.left::before{left:17px}
+  .bubble.left::after{left:18px}
+  .bubble.right{align-self:flex-end;border-top-right-radius:5px}
+  .bubble.right::before{right:26px}
+  .bubble.right::after{right:27px}
+  .bubble.think{
+    border-style:dashed;background:var(--think-bg);color:var(--ink-2);
+    font-size:clamp(14px,3.9vw,16.5px);
+  }
+  .bubble.think::after{border-bottom-color:var(--think-bg)}
+  .bubble.hit{
+    font-size:clamp(18px,5.4vw,24px);max-width:92%;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 24%,var(--card)),var(--card));
+    border-color:var(--accent);
+    box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 45%,transparent);
+  }
+  .bubble.hit::before{border-bottom-color:var(--accent)}
+  .bubble.hit::after{border-bottom-color:color-mix(in srgb,var(--accent) 24%,var(--card))}
+  .bubble.hit b{background:linear-gradient(180deg,transparent 58%,var(--accent-2) 58%);color:inherit;font-weight:400}
+
+  /* ── end of episode ───────────────────────────────────── */
+  .end{padding:36px clamp(16px,4.5vw,26px) 8px;text-align:center;background:var(--paper)}
+  .end-mark{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-display);font-size:15px;letter-spacing:.16em;color:var(--ink-3);
+  }
+  .end-mark::before,.end-mark::after{content:"";width:34px;height:1px;background:var(--line-strong)}
+  .end-line{
+    margin:16px auto 24px;max-width:26em;
+    font-family:var(--font-display);font-size:clamp(19px,5.2vw,24px);line-height:1.5;
+    letter-spacing:-.02em;word-break:keep-all;
+  }
+  .ep-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .ep-nav a,.ep-nav span{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 14px;border-radius:999px;
+    border:1.5px solid var(--line-strong);background:var(--card);
+    font-size:12.5px;font-weight:800;color:var(--ink-2);
+    transition:border-color .18s ease,color .18s ease;
+  }
+  .ep-nav a:hover{border-color:var(--accent);color:var(--ink)}
+  .ep-nav .is-off{opacity:.55;border-style:dashed;background:transparent;cursor:default}
+  .next{
+    display:block;position:relative;overflow:hidden;text-align:left;
+    border-radius:16px;border:1.5px solid var(--line);
+    background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card));
+    box-shadow:var(--shadow);
+    transition:border-color .18s ease,transform .16s ease;
+  }
+  a.next:hover{border-color:var(--accent)}
+  a.next:active{transform:translateY(1px)}
+  .next-in{position:relative;display:flex;gap:14px;align-items:center;padding:18px}
+  .lock{
+    flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--paper) 70%,transparent);
+    border:1.5px solid var(--line-strong);font-size:19px;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .next-thumb{
+    flex:0 0 auto;width:48px;height:62px;border-radius:8px;
+    object-fit:cover;object-position:50% 42%;
+    border:1px solid var(--line-strong);
+    box-shadow:0 4px 12px -6px rgba(0,0,0,.5);
+  }
+  .next-t{min-width:0;flex:1 1 auto}
+  .next-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-2);margin-bottom:3px}
+  .next-t h3{margin:0 0 4px;font-size:15px;font-weight:800;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+  .next-t p{margin:0;font-size:12px;color:var(--ink-2);font-weight:600;word-break:keep-all}
+  .next-go{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;color:var(--ink-3);
+    background:color-mix(in srgb,var(--paper) 60%,transparent);
+  }
+  .next-go svg{width:16px;height:16px}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    margin:16px 0 0;padding:16px 20px;border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:var(--cta-ink);font-weight:800;font-size:15px;letter-spacing:-.01em;
+    box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 80%,transparent);
+    transition:transform .16s ease,filter .16s ease;
+  }
+  .cta:hover{filter:brightness(1.05)}
+  .cta:active{transform:translateY(1px)}
+  .cta svg{width:18px;height:18px}
+  .cta-sub{margin:10px 0 0;font-size:11.5px;color:var(--ink-3);font-weight:600}
+  .end-mark.final{font-size:16px;letter-spacing:.2em;color:var(--ink-2)}
+  .end-mark.final::before,.end-mark.final::after{display:none}
+  button.cta{width:100%;border:0;font-family:inherit;cursor:pointer}
+  .cta.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line-strong);box-shadow:none}
+  .next-final{pointer-events:none}
+
+  /* ── comments ─────────────────────────────────────────── */
+  .comments{padding:30px clamp(16px,4.5vw,26px) 10px;background:var(--paper)}
+  .cm-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .cm-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .cm-head h2 span{color:var(--accent);font-weight:800}
+  .cm-hint{margin-left:auto;font-size:11px;color:var(--ink-3);font-weight:600}
+  .cm-form{
+    display:flex;flex-direction:column;gap:8px;
+    padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);
+  }
+  .cm-form textarea{
+    width:100%;min-height:64px;resize:vertical;
+    border:0;background:transparent;color:var(--ink);
+    font:inherit;font-size:14px;line-height:1.55;letter-spacing:-.01em;
+    padding:4px 2px;
+  }
+  .cm-form textarea::placeholder{color:var(--ink-3)}
+  .cm-form textarea:focus{outline:none}
+  .cm-foot{display:flex;align-items:center;gap:10px}
+  .cm-count{margin-right:auto;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .cm-submit{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;border-radius:999px;border:0;
+    background:var(--ink);color:var(--paper);
+    font-size:13px;font-weight:800;
+  }
+  .cm-submit:disabled{opacity:.4;cursor:default}
+  .cm-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .cm-item{
+    display:flex;gap:10px;padding:12px 2px;
+    border-bottom:1px solid var(--line);
+  }
+  .cm-item:last-child{border-bottom:0}
+  .cm-av{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:800;background:var(--paper-2);color:var(--ink-2);
+    border:1px solid var(--line);
+  }
+  .cm-body{min-width:0;flex:1 1 auto}
+  .cm-meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);font-weight:600}
+  .cm-meta b{color:var(--ink);font-weight:800;font-size:12px}
+  .cm-me{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 24%,transparent);padding:2px 5px;border-radius:4px}
+  :root[data-theme="dark"] .cm-me{color:var(--accent-2)}
+  .cm-text{margin:4px 0 0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+  .cm-del{
+    border:0;background:transparent;color:var(--ink-3);font-size:11px;font-weight:700;
+    padding:2px 4px;border-radius:4px;align-self:flex-start;
+  }
+  .cm-del:hover{color:var(--heart)}
+  .cm-empty{margin:18px 0 0;padding:26px 10px;text-align:center;font-size:13px;color:var(--ink-3);font-weight:600}
+
+  /* ── bottom bar ───────────────────────────────────────── */
+  .bottombar{
+    position:fixed;left:0;right:0;bottom:0;z-index:55;
+    padding:8px clamp(12px,4vw,20px) calc(8px + env(safe-area-inset-bottom));
+    background:var(--paper);
+    background:color-mix(in srgb,var(--paper) 95%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(16px);
+    backdrop-filter:saturate(1.4) blur(16px);
+    border-top:1px solid var(--line);
+  }
+  .bb-in{
+    max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;min-width:0;
+  }
+  .like{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    padding:9px 14px;border-radius:999px;
+    border:1.5px solid var(--line-strong);background:var(--card);
+    font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    transition:border-color .18s ease,background .18s ease,color .18s ease;
+  }
+  .like svg{width:19px;height:19px;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+  .like[aria-pressed="true"]{
+    color:var(--heart);border-color:color-mix(in srgb,var(--heart) 45%,transparent);
+    background:color-mix(in srgb,var(--heart) 10%,var(--card));
+  }
+  .like[aria-pressed="true"] svg{transform:scale(1.12);fill:currentColor}
+  .like.pop svg{animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1.12)}}
+  .bb-ghost{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    padding:9px 13px;border-radius:999px;border:1.5px solid transparent;background:transparent;
+    font-size:13.5px;font-weight:700;color:var(--ink-2);
+  }
+  .bb-ghost:hover{background:var(--paper-2)}
+  .bb-ghost svg{width:19px;height:19px}
+  .bb-ep{
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    padding:9px 12px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--card);
+    font-size:13px;font-weight:800;color:var(--ink-2);white-space:nowrap;
+    transition:border-color .18s ease,color .18s ease;
+  }
+  .bb-ep:hover{border-color:var(--accent);color:var(--ink)}
+  .bb-ep svg{width:15px;height:15px;flex:0 0 auto}
+  .bb-cta{
+    margin-left:auto;min-width:0;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:11px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:var(--cta-ink);font-size:13.5px;font-weight:800;white-space:nowrap;
+    box-shadow:0 8px 20px -12px color-mix(in srgb,var(--accent) 90%,transparent);
+  }
+  .bb-cta svg{width:16px;height:16px;flex:0 0 auto}
+
+  .scroll-hint{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(90px + env(safe-area-inset-bottom));z-index:54;
+    padding:7px 13px;border-radius:999px;
+    background:var(--cap-bg);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    display:flex;align-items:center;gap:6px;pointer-events:none;
+    opacity:1;transition:opacity .4s ease,transform .4s ease;
+  }
+  .scroll-hint.gone{opacity:0;transform:translate(-50%,6px)}
+  .scroll-hint svg{width:13px;height:13px;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+
+  /* ── wide layout ──────────────────────────────────────── */
+  @media (max-width:420px){
+    .bb-in{gap:6px}
+    .like{padding:9px 11px;font-size:13px;gap:6px}
+    .bb-ghost{padding:9px 9px;font-size:13px;gap:6px}
+    .bb-ghost .bb-ghost-t{display:none}
+    .bb-ep{padding:9px 10px;font-size:12.5px;gap:3px}
+    .bb-cta{padding:11px 13px;font-size:13px}
+  }
+  @media (min-width:761px){
+    .reader,.ep-head,.end,.comments{max-width:760px;margin-inline:auto}
+    .reader{
+      border-radius:20px;overflow:hidden;
+      border:1px solid var(--line);box-shadow:var(--shadow);
+    }
+    .ep-head,.end,.comments{padding-inline:0}
+    .bottombar{border-top:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+    .bb-in{
+      pointer-events:auto;
+      padding:8px;border-radius:999px;
+      background:color-mix(in srgb,var(--paper) 90%,transparent);
+      border:1px solid var(--line);
+      box-shadow:0 18px 40px -20px rgba(0,0,0,.5);
+      -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    }
+  }
+  @media (min-width:900px){
+    .ep-cover{display:block}
+    .ep-head{padding-top:34px;padding-bottom:26px}
+    .btn-save{display:inline-flex}
+    body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="icon-btn" id="toTop" aria-label="맨 위로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <img class="thumb" src="cover.jpg" alt="상장폐지 날, 2009년으로 회귀했다 표지" width="36" height="48">
+    <div class="tb-text">
+      <span class="tb-series">상장폐지 날, 2009년으로 회귀했다</span>
+      <span class="tb-sub">타임슬립 · 회귀 · 증권</span>
+    </div>
+    <div class="tb-actions">
+      <button class="btn-save" id="saveBtn" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+        <span>관심</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트/다크 모드 바꾸기" aria-pressed="false">
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="2009년 3월 9일 코스피 마감 기록">
+  <div class="ticker-in">
+    <span class="tk-k">KOSPI · 2009.03.09</span>
+    <span class="tk-close">1,071.73</span>
+    <span class="tk-up">▲ 반등</span>
+    <span class="tk-low">장중 1,052.41</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="ep-head">
+    <div class="ep-grid">
+      <div class="ep-cover">
+        <img src="cover.jpg" alt="상장폐지 날, 2009년으로 회귀했다 표지 이미지" width="132" height="176">
+      </div>
+      <div class="ep-main">
+        <div class="badges">
+          <span class="badge ep" id="epBadge">EP.01</span>
+          <span class="badge free">무료</span>
+          <span class="badge ongoing">1~3화 · 60컷 · 연재 중</span>
+        </div>
+        <h1 id="epTitle">상장폐지 당일,<br>2009년 3월 9일로 돌아왔다</h1>
+        <p class="byline">글·그림 <b>홀리쉣</b> · <span id="epDate">2026.12.11</span> 연재</p>
+        <div class="stats">
+          <span class="star" id="epStar">★ 9.8</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span id="epViews">조회 3,904</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>댓글 <span id="statComments">0</span></span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>3화 · 60컷 공개</span>
+        </div>
+
+        <div class="ep-pick">
+          <button class="ep-pick-btn" id="epBtn" type="button" aria-expanded="false" aria-controls="epMenu">
+            <span class="pk-txt">
+              <span class="pk-k" id="pkK">1화</span>
+              <span class="pk-t" id="pkT">상장폐지 당일, 2009년 3월 9일로 돌아왔다</span>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="ep-menu" id="epMenu" hidden>
+            <button class="ep-item" type="button" data-ep="1">
+              <span class="n">1</span>
+              <span class="t">상장폐지 당일, 2009년 3월 9일로 돌아왔다<small>2026.12.11 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="2">
+              <span class="n">2</span>
+              <span class="t">이번엔, 바닥에서 산다<small>2026.12.11 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="3">
+              <span class="n">3</span>
+              <span class="t">아무도 안 읽는 리포트<small>2026.12.11 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" disabled>
+              <span class="n">4</span>
+              <span class="t">다음 화 준비 중<small>4화 · 집필 중</small></span>
+              <span class="now">준비 중</span>
+            </button>
+            <p class="note">1~3화 60컷 공개 · 4화 준비 중</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 1화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-1" hidden>
+    <div class="reader" id="reader-1">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2026년 겨울 새벽, 어두운 6평 원룸. 수척한 44세 남자가 낡은 검정 패딩을 입은 채 책상에 몸을 구부리고 있고, 노트북 화면의 붉은 추락 차트만이 얼굴을 비춘다. 바닥엔 컵라면 용기와 구겨진 서류가 널려 있다.">
+          <figcaption class="narration"><b>2026년 12월.</b><br>서울, 6평 원룸. 새벽 3시.</figcaption>
+          <span class="sfx small" aria-hidden="true">위이잉—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">…8억이.</p>
+          <p class="bubble left">8억이, 종이 한 장이 됐다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="얼굴 클로즈업. 44세 강도훈의 깊게 들어간 눈과 짙은 다크서클, 거친 수염자국. 붉은 화면 빛이 눈동자에 반사되어 흔들린다.">
+          <figcaption class="narration">상장폐지.<br>3년 동안 모은 전 재산이, 하루 만에 사라졌다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">끝났다.</p>
+          <p class="bubble left">진짜로, 끝났어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="어두운 방, 강도훈이 낡은 스마트폰을 귀에 대고 벽에 기대어 있다. 화면은 희미한 남색 불빛만 보이고, 그의 입매는 굳어 있다. 창밖은 눈발.">
+          <figcaption class="narration">박진우. 그놈이 알려 준 종목이었다.</figcaption>
+          <span class="sfx" aria-hidden="true">뚜— 뚜—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">박진우… 받아.</p>
+          <p class="bubble left">…또 끊겼어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="한강 다리 위, 눈이 흩날리는 겨울 새벽. 44세 강도훈이 낡은 패딩을 여민 채 난간에 기대 서 있고, 건너편 도시의 불빛이 물에 길게 번진다. 바람에 옷자락과 머리카락이 날린다.">
+          <figcaption class="narration">열두 번 걸었고, 열두 번 끊겼다.</figcaption>
+          <span class="sfx small" aria-hidden="true">휘익—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">처음부터… 다 짜인 판이었어.</p>
+          <p class="bubble left">나는 그냥, 마지막에 남은 돈이었고.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="극단적 클로즈업. 강도훈이 눈을 감는다. 눈꺼풀과 속눈썹, 눈가의 주름이 세밀하게. 배경에는 숫자 없는 빈 시계판의 두 개의 얇은 바늘이 흐릿하게 겹쳐져 역회전하는 잔상으로 퍼진다. 차가운 청회색 빛.">
+          <figcaption class="narration">눈을 감으면, 시간이 거꾸로 흐를 것 같았다.</figcaption>
+          <span class="sfx" aria-hidden="true">지이이잉—</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">한 번만.</p>
+          <p class="bubble left">한 번만 더, 기회를 준다면.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="2009년 3월의 낡은 원룸 바닥. 27세 강도훈이 이불 속에서 상체를 일으키며 눈을 비빈다. 벽지는 누렇게 바랬고, 낮은 창으로 아침 햇살이 비스듬히 들어와 먼지를 비춘다. 낡은 장판과 작은 책상.">
+          <figcaption class="narration"><b>2009년 3월 9일. 오전 7시.</b><br>싸구려 원룸, 오래된 이불 냄새.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">…여기가, 어디지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="손 클로즈업. 27세 남자의 젊은 손이 은색·검정 폴더폰을 펼치고 있다. 두꺼운 버튼과 작은 액정, 흠집 난 금속 케이스. 배경은 흐릿한 방 안, 아침 빛.">
+          <figcaption class="narration">손에 쥔 건, 10년도 더 전에 버린 폴더폰.</figcaption>
+          <span class="sfx small" aria-hidden="true">딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">2009년…?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 세면대 위 거울. 27세 강도훈이 거울 속 자신을 뚫어지게 본다. 44세와 같은 이목구비지만 젊고 단정하다 — 깎은 수염, 짧게 정돈된 검은 머리, 마른 뺨. 놀람과 서늘한 각오가 섞인 표정.">
+          <figcaption class="narration">거울 속 얼굴은, 스물일곱의 나였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">미친…</p>
+          <p class="bubble left">진짜로, 돌아왔어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="두꺼운 베젤의 구형 LCD 모니터 화면을 옆에서 바라본 구도. 화면에는 글자 없이 붉은 꺾은선 그래프가 절벽처럼 떨어지고 붉은 막대들이 가득하다. 27세 강도훈의 옆얼굴이 화면 빛을 받는다.">
+          <figcaption class="narration">낡은 모니터엔, 리만 쇼크의 잔해가 흐르고 있었다.<br>코스피, 장중 1,052.41까지.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">2009년 3월…</p>
+          <p class="bubble left">여기가, 세기의 바닥이야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="2009년 여의도 증권사 객장 전경. 커다란 전광판에 글자 없이 붉은 하락 화살표와 붉은 사각 블록만 가득하다. 수십 명의 사람들이 일어서서 전광판을 올려다보며 패닉에 빠져 있다. 형광등 아래 삭막한 회색 홀.">
+          <figcaption class="narration">여의도 객장은, 지옥이었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">와아아—</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">던져! 다 던져!</p>
+          <p class="bubble right">이대로면 전부 잃어!</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="객장 인파 속 클로즈업. 나이 든 여성이 두 손으로 통장을 가슴에 꼭 안고 울먹이며 전광판을 본다. 옆에는 넥타이를 푼 중년 남자가 머리를 감싸쥐고 주저앉아 있다. 붉은 화면 빛이 얼굴들을 비춘다.">
+          <figcaption class="narration">누구도, 바닥이 어디인지 몰랐다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성웅성</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">제발… 제발 살려 주세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="혼란스러운 인파 한가운데, 짙은 남색 정장의 27세 강도훈이 홀로 똑바로 서서 전광판을 올려다본다. 주변 사람들은 허둥대는데 그만 차분하고 눈빛이 날카롭다. 대비되는 정지된 구도.">
+          <figcaption class="narration">나만 빼고.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">여기가 바닥이야.</p>
+          <p class="bubble left">역사가 그렇게 말해 준다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="객장 통로, 30대 초반의 매끈한 남자 박진우가 서류 뭉치를 든 채 능청스러운 웃음을 띠고 다가온다. 기름진 뒤로 넘긴 머리, 회색 줄무늬 정장, 금 시계. 뒤편으로 붉은 전광판이 번진다.">
+          <figcaption class="narration">그때, 익숙한 얼굴이 다가왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">어? 강도훈 씨 맞죠?</p>
+          <p class="bubble right">이런 데서 다 만나네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="두 사람의 투샷. 박진우가 몸을 숙여 강도훈의 어깨에 손을 얹고 귀에 대고 속삭이듯 능글맞게 웃는다. 강도훈은 고개를 살짝 돌려 그를 내려다보며 눈꼬리를 굳힌다. 배경 흐릿한 객장 소란.">
+          <figcaption class="narration">17년 전에도, 똑같은 말을 했었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">박진우</span>지금이 딱 기회예요. 이거, 물량 나온 거라서—</p>
+          <p class="bubble left"><span class="who">강도훈</span>…또, 그 개잡주?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="강도훈이 손바닥을 들어 박진우의 서류를 밀어내며 등을 돌린다. 박진우의 뻔뻔한 미소가 처음으로 굳어지고 눈이 커진다. 낮은 앵글, 강도훈의 단호한 옆얼굴이 강조된다.">
+          <figcaption class="narration">이번 생에는, 같은 말에 속지 않는다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>필요 없어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>그 물량, 선배가 다 드세요.</p>
+          <p class="bubble right"><span class="who">박진우</span>…뭐?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 나무 책상 위. 여러 개의 종이 통장과 접힌 서류, 동전 몇 개, 구형 계산기가 가지런히 놓여 있다. 27세 강도훈의 두 손이 통장 위에 포개져 있고, 아침 빛이 비스듬히 들어온다. 글자 없는 표지.">
+          <figcaption class="narration">통장 잔고 1,200만 원.<br>마이너스 통장 1,800만 원.<br>합쳐서, 3,000만 원.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이게, 내 전 재산이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="강도훈의 눈 클로즈업. 젊은 얼굴에 서늘하고 단단한 결의. 창빛이 한쪽 눈에 강하게 걸리고 반대쪽은 그림자. 눈동자에 작은 빛점.">
+          <figcaption class="narration">2009년 3월의 바닥.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">여기서, 10년을 기다릴 거야.</p>
+          <p class="bubble left">아니, 10년을 벌 거야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="구형 키보드와 마우스 앞, 27세 강도훈의 손이 마우스를 움켜쥐고 버튼을 누른다. 모니터에는 글자 없이 초록·청색의 상승 꺾은선과 막대가 또렷하다. 손등에 힘줄이 서고 소매 아래 정장 커프스.">
+          <figcaption class="narration">삼성전자. 현대차. 그리고 애플.<br>아침엔 살 돈이 없었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">클릭</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">산다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="2009년 여의도 빌딩 숲 위로 커다란 전광판이 청록색 상승 화살표와 솟는 막대 그래프를 가득 띄운다. 아래로 사람들이 올려다본다. 겨울 오후의 옅은 하늘, 희망과 냉기가 섞인 색감.">
+          <figcaption class="narration">모두가 파는 순간, 나는 샀다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">삼성전자 9배. 현대차 6배.</p>
+          <p class="bubble left">그리고 애플, 100배.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep01-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="증권사 건물 출입구, 27세 강도훈이 짙은 남색 정장 차림으로 밖으로 걸어 나와 정면을 본다. 뒤로 유리문과 실내의 붉은 빛, 앞으로는 겨울 아침 거리와 옅은 햇살. 당당한 뒷모습과 옆얼굴이 함께 보이는 구도.">
+          <figcaption class="narration">종가 1,071.73. 사흘 만에 반등이었다.<br>그날, 나는 처음으로 미래를 기다리는 사람이 되었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이번 판은, 내가 시장보다 먼저 안다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">1화 끝 · 20컷</span>
+      <p class="end-line">여기가, 바닥이었다.<br>나는 그 바닥에서 샀다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <span class="is-off">‹ 이전 화</span>
+        <span class="is-off">현재 화 · 1화</span>
+        <a href="#ep2">2화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep2" aria-label="2화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep02-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">2화 · 20컷</span>
+            <h3>이번엔, 바닥에서 산다</h3>
+            <p>아무도 안 읽는 리포트</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        2화 바로 읽기
+      </a>
+      <p class="cta-sub">1화 끝 · 다음 2화 · 총 3화 60컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 2화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-2" hidden>
+    <div class="reader" id="reader-2">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2009년 3월 10일 아침, 낡은 셋방. 창을 열자 봄바람에 커튼이 들리고, 책상 위에는 체결표 한 장. 27세 강도훈이 흰 셔츠 차림으로 체결표를 들어 창가에 서서 반으로 접어 지갑에 넣는다.">
+          <figcaption class="narration"><b>2009년 3월 10일. 아침.</b><br>아침에 눈을 뜨면, 어제 산 주식이 남아 있다.</figcaption>
+          <span class="sfx small" aria-hidden="true">새소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">그게 이상하게, 안심이 됐다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="한영증권 3층 자료실. 철제 서가와 신문 더미, 먼지가 떠다니는 낡은 방. 창가에서 김만복(58)이 라디오를 켜고 탕기를 든다. 문을 열고 27세 강도훈이 들어선다.">
+          <figcaption class="narration">한영증권 3층, 자료실.<br>이 건물에서 제일 조용한 곳.</figcaption>
+          <span class="sfx" aria-hidden="true">라디오 잡음</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">어, 왔나. 커피는 셀프야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="자료실 구석의 도훈 자리. 구형 모니터와 서류 더미, 벽에는 사진만 있는 사원증이 걸려 있다. 27세 강도훈이 사원증을 목에 거는 순간, 명찰이 가슴에 닿는다.">
+          <figcaption class="narration">2009년의 내 직업.<br>계약직 리서치 어시스턴트. 월 148만 원.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="폐기 서류가 수북한 박스. 종이 뭉치 하나가 삐져나와 있고 표지에는 붉은 도장 자국만 번져 있다. 도훈이 뭉치를 꺼내 먼지를 털다가 넘기던 손이 멈춘다.">
+          <figcaption class="narration">폐기 도장이 찍힌 리포트.<br>날짜는, 그해 봄.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 넘기는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="자료실 문가. 문을 열고 들어오는 윤서아(30) — 턱선 단발과 일자 앞머리, 은테 안경, 회색 조끼, 옆구리에 서류 뭉치. 얼굴 클로즈업 없이 반쯤 가려진 옆모습과 안경 너머 눈만 보인다. 그녀의 시선이 도훈 손의 리포트로 간다.">
+          <figcaption class="narration">그때, 문이 열렸다.</figcaption>
+          <span class="sfx small" aria-hidden="true">문 경첩</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">그거, 폐기예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="손 클로즈업. 도훈의 손과 그 위로 뻗은 윤서아의 손이 종이를 동시에 잡고 있다. 짧게 깎은 손톱, 은테 안경 테두리가 화면 위쪽에 흐릿하게 걸린다. 두 손 사이로 팽팽한 정적.">
+          <figcaption class="narration">그때는 아무도 안 읽었다.<br>1년 뒤엔, 다들 읽었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">읽지 마세요. 아무도 안 읽는 거예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="영업2팀 사무실. 박진우(33)가 전화를 어깨에 끼고 서류를 정리하다 도훈 쪽을 흘끔 본다. 기름진 뒤로 넘긴 머리, 회색 줄무늬 정장, 금 시계. 옆자리 동료는 모니터를 본다.">
+          <figcaption class="narration">같은 건물, 다른 층.</figcaption>
+          <span class="sfx" aria-hidden="true">전화벨, 키보드</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">예 형. 그 새끼 요즘 이상해요.</p>
+          <p class="bubble right">어제 그 바닥에서 샀대요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈 자리 뒤에서 박진우가 고개를 들이민다. 등 뒤 역광으로 그의 얼굴 절반이 그늘. 도훈은 모니터를 본 채 고개도 돌리지 않는다.">
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">박진우</span>어제 샀다며. 삼성전자.</p>
+          <p class="bubble left"><span class="who">강도훈</span>네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="두 사람 상반신. 박진우는 팔짱을 끼고 어이없다는 듯 웃고, 도훈은 무표정으로 앉아 한 손가락으로 무릎을 톡톡 친다. 낡은 사무실 형광등.">
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">박진우</span>미쳤어? 다들 도망가는데.</p>
+          <p class="bubble left"><span class="who">강도훈</span>네, 미쳤어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 복도. 박진우가 지나가며 도훈의 모니터를 흘낏 본다. 지나친 뒤 그의 표정이 굳고 발이 반 박자 늦게 멈춘다. 복도 끝 창빛 역광, 긴 그림자.">
+          <figcaption class="narration">그 눈을 나는 안다.<br>17년 뒤, 그 눈이 내 계좌를 비웠다.</figcaption>
+          <span class="sfx small" aria-hidden="true">발소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 12일 객장. 전광판의 붉은 계단 그래프가 조금씩 올라가고, 사람들 사이로 안도와 의심이 섞인 표정. 도훈이 구석에 팔짱을 끼고 서서 전광판을 본다.">
+          <figcaption class="narration"><b>3월 12일.</b><br>시장이 처음으로 숨을 쉬었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성거림</span>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="증권사 창구. 신용융자 신청서와 도장이 카운터 위에 놓여 있고 도훈의 손이 도장을 쥐고 있다. 창구 직원이 고개를 들어 놀란 얼굴, 도훈은 담담히 고개를 끄덕인다.">
+          <figcaption class="narration">3,000만 원 담보로 1,500만 원.<br>2009년 3월, 이걸 하는 사람은 없었다.</figcaption>
+          <span class="sfx" aria-hidden="true">도장 찍는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">직원</span>지금… 신용을 쓰신다고요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>네. 지금이요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 18일 밤, 야근 중인 자료실. 형광등 하나만 켜져 있다. 도훈의 책상 위 노트가 펼쳐져 있고, 페이지마다 글자 없이 표와 화살표, 동그라미만 가득하다. 지나가던 윤서아가 발을 멈추고 노트를 내려다본다.">
+          <figcaption class="narration">노트에는 글자가 없었다. 숫자도 없었다.<br>다만, 순서가 있었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">형광등</span>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="다음 날 아침 자료실. 윤서아가 노트를 들고 도훈의 자리 앞에 서 있다. 도훈이 들어오다 멈춘다. 그녀가 안경을 검지로 한 번 올린다. 아침 빛이 창으로 비스듬히.">
+        </div>
+        <div class="say">
+          <p class="bubble right">이거, 뭐예요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="두 사람이 책상 양쪽에 마주 앉아 있고 노트가 가운데 펼쳐져 있다. 도훈이 잠깐 숨을 쉬고 노트의 한 장을 손가락으로 가리킨다. 윤서아는 안경 너머로 그를 본다. 얼굴 클로즈업은 아님.">
+          <figcaption class="narration">그녀는 웃지 않았다.<br>그게, 좋았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>10년 뒤 시장 예상표요.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…10년?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 20일 지점장실. 프린터에서 종이가 나오고, 지점장(50대, 정장, 안경)이 눈을 크게 뜬 채 서 있다. 박진우가 출력물을 집어 들어 확인한다. 출력물에는 글자 없이 흐릿한 줄과 표 자국뿐.">
+          <figcaption class="narration">내 계좌 내역이, 지점장 책상에 올라갔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">프린터</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">지점장</span>이게… 3월에 이걸 샀다고?</p>
+          <p class="bubble right"><span class="who">박진우</span>형. 저 새끼, 뭘 아는 것 같아요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 24일 도훈 자리. 모니터의 붉은 계단 그래프가 가파르게 솟아 있고, 도훈의 손이 마우스를 눌러 매도한다. 곧바로 다시 주문. 손이 빠르고 망설임이 없다.">
+          <figcaption class="narration">+38퍼센트. 팔고, 다시 산다.<br>바닥은 한 번만 오지 않는다.</figcaption>
+          <span class="sfx" aria-hidden="true">딸깍 딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">아직, 절반이야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 26일 밤 10시, 어두운 자료실. 모니터에는 글자 없는 주문 창과 추상 그래프. 책상 위 폴더폰이 진동하며 화면에 이름표 모양만 흐릿하게 뜬다. 도훈이 폴더폰을 열어 보고, 웃지 않은 채 비밀번호를 바꾼다.">
+          <figcaption class="narration">내 명의로 주문이 들어왔다.<br>선배 방식이다. 17년 전에도 이랬다.</figcaption>
+          <span class="sfx small" aria-hidden="true">진동</span>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="3월 31일 오후, 3월의 마지막 거래일. 창밖 여의도, 벚꽃은 아직 피지 않았다. 책상 위 노트 여백에 도훈이 펜으로 무언가를 적고, 펜을 놓고 손을 턴다. 노트에는 글자 없이 점과 선만.">
+          <figcaption class="narration">3,000만 원이 4,600만 원이 됐다.<br>한 달하고, 스무 하루.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">아직 멀었다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep02-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="비상계단. 창으로 오후 빛이 쏟아지고, 박진우가 벽에 기대어 통화한다. 담배를 꺼내지 않고 손가락으로 만지작거리며 목소리가 낮다. 계단 위로 도훈의 그림자가 스쳐 내려온다. 박진우 정면, 도훈은 그림자뿐.">
+          <span class="sfx" aria-hidden="true">계단 발소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">형. 저 새끼, 3월에만 1,600 벌었어요.</p>
+          <p class="bubble right">…아니, 그게 문제가 아니라—</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">2화 끝 · 20컷</span>
+      <p class="end-line">한 달하고 스무 하루.<br>3,000만 원이 4,600만 원이 됐다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep1">‹ 1화 다시 보기</a>
+        <span class="is-off">현재 화 · 2화</span>
+        <a href="#ep3">3화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep3" aria-label="3화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep03-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">3화 · 20컷</span>
+            <h3>아무도 안 읽는 리포트</h3>
+            <p>다음 4화 준비 중</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        3화 바로 읽기
+      </a>
+      <p class="cta-sub">2화 끝 · 다음 3화 · 총 3화 60컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 3화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-3" hidden>
+    <div class="reader" id="reader-3">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="한영증권 3층 자료실, 오전. 윤서아가 두꺼운 폐기 리포트 뭉치를 도훈의 책상 위에 내려놓고 의자를 당겨 마주 앉는다. 도훈이 모니터에서 고개를 들어 그녀를 본다. 뭉치 맨 윗장에는 붉은 도장 자국만 번져 있다. 철제 서가와 먼지, 창으로 드는 아침 빛.">
+          <figcaption class="narration"><b>2009년 4월 1일, 수요일.</b><br>한영증권 3층, 자료실.</figcaption>
+          <span class="sfx small" aria-hidden="true">탁—</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 첫 정면 클로즈업. 턱선 단발과 일자 앞머리, 얇은 은테 안경, 왼쪽 눈 밑의 작은 점. 안경 너머 눈이 붉게 젖어 있고, 입을 열기 전에 한 번 숨을 들이쉰다. 창빛이 한쪽 얼굴만 비추고 반대쪽은 그림자.">
+          <figcaption class="narration">윤서아. 서른. 태강증권 리서치센터에서 5년.<br>2월에 권고사직. 지금은, 여기 계약직.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">작년 11월에 썼어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="흑백에 가까운 모노톤 회상. 2008년 11월 태강증권 회의실, 유리벽 너머 회색 빌딩. 긴 테이블 위에 리포트 한 부. 오현철이 앉아 있고 윤서아가 서 있다. 그는 리포트를 손등으로 밀어낸다.">
+          <figcaption class="narration"><b>2008년 11월.</b> 태강증권 회의실.</figcaption>
+          <span class="sfx" aria-hidden="true">서류가 미끄러지는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">제목은 「손안의 컴퓨터」.</p>
+          <p class="bubble right">센터장이, 찢었죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="모노톤 회상, 오현철의 얼굴 클로즈업. 회색 섞인 스포츠머리, 각진 턱, 무테 안경, 얇은 입술. 고개를 젓고 테이블을 두 번 친다. 테이블 위에 놓인 손과 그 아래 깔린 리포트.">
+          <span class="sfx small" aria-hidden="true">탁, 탁</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">애플? 한국에서 아이폰 안 팔려요.</p>
+          <p class="bubble right">이거, 폐기.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="모노톤 회상. 사람들이 나간 빈 회의실, 의자들이 비뚤어져 있다. 윤서아가 혼자 남아 테이블 위에 찢어진 리포트 조각을 한 장씩 가지런히 늘어놓는다. 울지 않는다. 창밖은 흐린 여의도 스카이라인.">
+          <figcaption class="narration">그때 그녀는 울지 않았다.<br>대신, 조각을 다 모아 붙였다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="현재, 자료실. 도훈이 두꺼운 리포트를 펼쳐 읽는다. 페이지를 넘기던 손이 점점 느려지고, 어느 줄에서 완전히 멈춘다. 고개를 숙인 채 눈이 커진다. 뒤로 구형 모니터 두 대와 철제 서가.">
+          <figcaption class="narration">폐기 도장이 찍힌 리포트.<br>한 장, 한 장 넘기던 손이—</figcaption>
+          <span class="sfx" aria-hidden="true">사각— 사각—</span>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="리포트를 사이에 둔 두 사람. 도훈이 페이지의 한 줄을 손가락으로 짚고 고개를 들어 처음으로 그녀를 똑바로 본다. 윤서아는 시선을 살짝 피한다. 회색 조끼와 흰 셔츠, 남색 정장.">
+          <figcaption class="narration">손이, 멈췄다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>여기. 2012년에 스마트폰이 10억 대라고 쓰셨네요.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…웃기죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 얼굴 클로즈업. 27세의 젊고 날카로운 얼굴, 얇은 눈꺼풀과 짙은 눈썹. 아주 천천히 고개를 젓는다. 눈빛은 확신에 차 있고, 입꼬리가 2밀리미터만 올라간다.">
+        </div>
+        <div class="say">
+          <p class="bubble left">아니요.</p>
+          <p class="bubble left">맞아요. 정확해요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 3/4 클로즈업, 오른쪽에서 본 각도. 안경 렌즈에 도훈의 흐릿한 얼굴이 비친다. 눈이 흔들리고, 입술이 살짝 벌어졌다 닫힌다. 검지로 안경을 올리는 손끝이 떨린다.">
+          <figcaption class="narration">그녀가 5년 동안, 아무에게도 못 들은 말.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월 2일 오후, 한영증권 객장. 전광판 가득 붉은 상승 계단 그래프와 화살표만 있고 숫자는 없다. 사람들의 표정이 조금씩 풀린다. 도훈은 구석에서 접힌 폴더폰을 내려다보며 표정 없이 서 있다.">
+          <figcaption class="narration"><b>4월 2일.</b> 코스피 1,276.97.<br>3월 9일보다 21퍼센트 위.<br>내 계좌는 8,200만.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성웅성</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">팔지 않는다.</p>
+          <p class="bubble left">아직이다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월 3일 점심, 여의도 빌딩 옥상. 난간 너머 회색 지붕들. 도시락 옆에서 도훈이 제안서 두 장을 민다. 윤서아가 받아 들자 바람에 종이가 팔랑인다.">
+          <figcaption class="narration"><b>4월 3일, 금요일. 점심.</b></figcaption>
+          <span class="sfx small" aria-hidden="true">바람</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">같이 씁시다. 회사 몰래.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="같은 옥상. 윤서아가 벌떡 일어나 제안서를 난간 위에 내려놓고, 다른 손으로 서류 더미를 가슴에 끌어안는다. 표정이 굳어 있다. 도훈은 앉은 채로 그녀를 올려다본다.">
+          <figcaption class="narration">그녀가 일어섰다. 서류를 가슴에 안았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>미쳤어요? 회사 자료로 사설 리포트를 써요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>회사 자료는 안 씁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="낮은 앵글. 도훈이 난간에 앉아 서 있는 윤서아를 올려다본다. 햇빛이 그의 눈을 스친다. 그의 손가락이 난간을 한 번 톡톡 친다. 그녀의 몸 뒤로 밝은 하늘과 회색 지붕들.">
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>우리 이름으로 씁시다. 「청람」.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…청람?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="옥상 난간 위, 위에서 내려다본 손 클로즈업. 도시락 옆에 놓인 제안서 위로 윤서아의 짧은 손톱이 볼펜을 쥐고 있다. 종이에는 가로로 그은 선과 회색 막대 그래프만, 글자는 없다. 도훈의 손이 종이 끝을 눌러 준다.">
+          <figcaption class="narration">푸른 물결. 여의도에 봄이 오면,<br>가장 먼저 녹는 것이 강이다.</figcaption>
+          <span class="sfx" aria-hidden="true">펜 놓는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤 10시 40분, 자료실. 형광등 하나와 구형 모니터 두 대, 종이 산더미. 두 사람이 마주 앉아 말없이 리포트를 쓴다. 윤서아가 종이를 넘기면 도훈이 받아 적는다. 창밖은 검푸른 밤.">
+          <figcaption class="narration"><b>4월 10일부터 20일까지.</b><br>우리는 밤에만 만났다.</figcaption>
+          <span class="sfx" aria-hidden="true">키보드, 종이 넘기는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월 15일 아침 7시 30분, 여의도 카페. 도훈이 창가 테이블에 스테이플러로 묶은 리포트 다섯 부를 가지런히 놓는다. 창밖으로 출근 인파가 지나간다. 아무도 집어 가지 않는다. 먼 카운터 옆에서 윤서아가 팔짱을 낀 채 지켜본다.">
+          <figcaption class="narration"><b>4월 15일. 첫 배포.</b><br>스무 부를 찍었다.</figcaption>
+          <span class="sfx" aria-hidden="true">카페 소음</span>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤 11시, 어두운 자료실. 모니터 화면에는 작은 점 하나와 짧은 막대만, 조회수를 연상시키는 추상 표시. 도훈이 의자에 기대어 천장을 보고, 윤서아가 아무 말 없이 종이를 정리한다.">
+          <figcaption class="narration">읽은 사람, 세 명.<br>그중 둘은 우리였다.</figcaption>
+          <span class="sfx" aria-hidden="true">형광등 지지직</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>…망했네요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>아직이요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월 24일 오후, 여의도 카페. 코트를 걸친 박진우가 테이블 위 리포트를 집어 들어 읽다가 크게 웃는다. 옆 사람에게 보여주며 고개를 젓는다. 테이블에는 같은 리포트 뭉치와 커피잔.">
+          <figcaption class="narration"><b>4월 24일.</b> 박진우가 그 리포트를 집어 들었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웃음소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거, 태강에서 퇴짜 맞은 거 아냐?</p>
+          <p class="bubble right">누가 이걸 읽어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="같은 카페, 두 사람 투샷. 도훈이 커피잔을 든 채 웃지 않고 박진우를 본다. 박진우의 웃음이 서서히 멈추고 입이 반쯤 벌어진다. 도훈이 잔을 내려놓는다.">
+          <figcaption class="narration">웃는 사람은, 늘 먼저 잊는다.</figcaption>
+          <span class="sfx" aria-hidden="true">잔 내려놓는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">네. 그래서 우리 이름으로 냈어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep03-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월 30일 해질녘, 여의도 옥상. 건물들이 주황으로 물들고 두 사람의 그림자가 길다. 윤서아가 난간에 팔을 얹은 채 도훈을 보고, 처음으로 아주 조금 웃는다. 09컷과 같은 3/4 각도.">
+          <figcaption class="narration"><b>4월 30일. 해가 지기 전.</b></figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>다음 리포트는 뭐예요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>차화정이요.</p>
+          <p class="bubble right"><span class="who">윤서아</span>그게 뭐예요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>…2년 뒤에 유행할 단어예요.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">3화 끝 · 20컷</span>
+      <p class="end-line">아무도 안 읽는 리포트는,<br>1년 뒤에 다들 읽는다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep2">‹ 2화 다시 보기</a>
+        <span class="is-off">현재 화 · 3화</span>
+        <span class="is-off">다음 화 준비 중</span>
+      </nav>
+
+      <div class="next next-final">
+        <div class="next-in">
+          <span class="lock" aria-hidden="true">📈</span>
+          <div class="next-t">
+            <span class="next-k">시즌 1 · 3화까지 공개</span>
+            <h3>1~3화(60컷) 공개 · 다음 4화 준비 중</h3>
+            <p>4월의 리포트가 세상에 나오는 날, 다음 화에서.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="cta" href="#ep1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        1화부터 다시 보기
+      </a>
+      <button class="cta ghost" type="button" id="endListBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        목록으로
+      </button>
+      <p class="cta-sub">1~3화 · 60컷 공개 · 다음 4화 준비 중</p>
+    </section>
+
+  </div>
+
+
+  <section class="comments" id="comments">
+    <div class="cm-head">
+      <h2>댓글 <span id="cmCount">0</span></h2>
+      <span class="cm-hint">댓글은 회차별로 이 기기에 저장돼요</span>
+    </div>
+
+    <form class="cm-form" id="cmForm" autocomplete="off">
+      <label class="sr-only" for="cmInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">댓글 내용</label>
+      <textarea id="cmInput" maxlength="300" rows="2" placeholder="이 화, 어떠셨나요? 2009년 3월 9일로 돌아간다면 뭘 사시겠어요?"></textarea>
+      <div class="cm-foot">
+        <span class="cm-count" id="cmChars">0 / 300</span>
+        <button class="cm-submit" id="cmSubmit" type="submit">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          등록
+        </button>
+      </div>
+    </form>
+
+    <ul class="cm-list" id="cmList"></ul>
+    <p class="cm-empty" id="cmEmpty">아직 남긴 댓글이 없어요. 이 화의 첫 감상을 적어 보세요.</p>
+  </section>
+
+</main>
+
+<div class="scroll-hint" id="scrollHint" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6 12l6 6 6-6"/></svg>
+  스크롤해서 감상하기
+</div>
+
+<div class="bottombar" role="region" aria-label="감상 도구">
+  <div class="bb-in">
+    <button class="like" id="likeBtn" type="button" aria-pressed="false" aria-label="좋아요">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3l-1.1-1C6 15.1 3.2 12.6 3.2 9.5A4.6 4.6 0 0 1 7.8 4.9c1.7 0 3.2.9 4.2 2.3 1-1.4 2.5-2.3 4.2-2.3a4.6 4.6 0 0 1 4.6 4.6c0 3.1-2.8 5.6-7.7 9.8z"/></svg>
+      <span id="likeNum">214</span>
+    </button>
+    <a class="bb-ghost" href="#comments" id="bbComment">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.3-.6L3 21l1.7-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+      <span class="bb-ghost-t">댓글</span>
+    </a>
+    <a class="bb-ep" id="bbPrev" href="#ep1" hidden aria-label="1화로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      <span class="bb-ep-t">1화</span>
+    </a>
+    <a class="bb-cta" id="bbNext" href="#ep2" aria-label="2화 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+      <span id="bbNextT">2화 보기</span>
+    </a>
+    <a class="bb-cta" id="bbAsk" href="#ep1" hidden aria-label="1화부터 다시 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      1화부터
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = { theme: "wt3_theme", saved: "wt3_saved" };
+
+  var EPS = {
+    "1": {
+      badge: "EP.01",
+      titleHtml: "상장폐지 당일,<br>2009년 3월 9일로 돌아왔다",
+      pickK: "1화",
+      pickTitle: "상장폐지 당일, 2009년 3월 9일로 돌아왔다",
+      date: "2026.12.11",
+      star: "★ 9.8",
+      views: "3,904",
+      likes: 214,
+      placeholder: "\uc774 \ud654, \uc5b4\ub5a0\uc168\ub098\uc694? 2009\ub144 3\uc6d4 9\uc77c\ub85c \ub3cc\uc544\uac04\ub2e4\uba74 \ubb58 \uc0ac\uc2dc\uaca0\uc5b4\uc694?",
+      keys: {
+        liked: "wt3_ep1_liked",
+        likeCount: "wt3_ep1_like_count",
+        comments: "wt3_ep1_comments"
+      }
+    },
+    "2": {
+      badge: "EP.02",
+      titleHtml: "이번엔,<br>바닥에서 산다",
+      pickK: "2화",
+      pickTitle: "이번엔, 바닥에서 산다",
+      date: "2026.12.11",
+      star: "★ 9.9",
+      views: "2,712",
+      likes: 171,
+      placeholder: "3\uc6d4\uc758 \ubc14\ub2e5, \uc5ec\ub7ec\ubd84\uc774\ub77c\uba74 \uc5bc\ub9c8\uae4c\uc9c0 \ubc84\ud2f0\uc168\uc744\uae4c\uc694?",
+      keys: {
+        liked: "wt3_ep2_liked",
+        likeCount: "wt3_ep2_like_count",
+        comments: "wt3_ep2_comments"
+      }
+    },
+    "3": {
+      badge: "EP.03",
+      titleHtml: "아무도 안 읽는<br>리포트",
+      pickK: "3화",
+      pickTitle: "아무도 안 읽는 리포트",
+      date: "2026.12.11",
+      star: "★ 9.9",
+      views: "2,455",
+      likes: 158,
+      placeholder: "1\ub144 \ub4a4\uc5d0 \ub2e4\ub4e4 \uc77d\uc744 \ub9ac\ud3ec\ud2b8, \uc5ec\ub7ec\ubd84\uc774\ub77c\uba74 \ubbff\uc73c\uc2dc\uaca0\uc5b4\uc694?",
+      keys: {
+        liked: "wt3_ep3_liked",
+        likeCount: "wt3_ep3_like_count",
+        comments: "wt3_ep3_comments"
+      }
+    }
+  };
+
+  var ORDER = ["1", "2", "3"];
+
+  function $(id) { return document.getElementById(id); }
+  function read(key, fallback) {
+    try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  /* ── theme ── */
+  var themeBtn = $("themeBtn"), root = document.documentElement;
+  function paintTheme() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    $("iconMoon").style.display = dark ? "none" : "";
+    $("iconSun").style.display = dark ? "" : "none";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0b0c10" : "#f4f1e8");
+  }
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    write(KEY.theme, next);
+    paintTheme();
+  });
+  paintTheme();
+
+  /* ── interest / save ── */
+  var saveBtn = $("saveBtn");
+  function paintSave() {
+    saveBtn.classList.toggle("is-on", read(KEY.saved, "0") === "1");
+  }
+  saveBtn.addEventListener("click", function () {
+    write(KEY.saved, read(KEY.saved, "0") === "1" ? "0" : "1");
+    paintSave();
+  });
+  paintSave();
+
+  /* ── episode state ── */
+  function comments(ep) {
+    try { var a = JSON.parse(read(EPS[ep].keys.comments, "[]")); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function likeCount(ep) {
+    var base = EPS[ep].likes;
+    var stored = parseInt(read(EPS[ep].keys.likeCount, ""), 10);
+    return isNaN(stored) ? base : stored;
+  }
+  function liked(ep) { return read(EPS[ep].keys.liked, "0") === "1"; }
+
+  var current = "1";
+
+  function paintLikes(ep) {
+    $("likeBtn").setAttribute("aria-pressed", liked(ep) ? "true" : "false");
+    $("likeNum").textContent = likeCount(ep).toLocaleString("en-US");
+  }
+
+  function paintComments(ep) {
+    var list = $("cmList"), arr = comments(ep);
+    list.innerHTML = "";
+    arr.forEach(function (c, i) {
+      var li = document.createElement("li");
+      li.className = "cm-item";
+      var av = document.createElement("span");
+      av.className = "cm-av";
+      av.textContent = (c.name || "나").slice(0, 1);
+      var body = document.createElement("div");
+      body.className = "cm-body";
+      var meta = document.createElement("div");
+      meta.className = "cm-meta";
+      var nm = document.createElement("b");
+      nm.textContent = c.name || "나";
+      var me = document.createElement("span");
+      me.className = "cm-me";
+      me.textContent = "내 댓글";
+      var tm = document.createElement("span");
+      tm.textContent = c.at || "";
+      var del = document.createElement("button");
+      del.className = "cm-del";
+      del.type = "button";
+      del.textContent = "삭제";
+      del.setAttribute("data-i", String(i));
+      var tx = document.createElement("p");
+      tx.className = "cm-text";
+      tx.textContent = c.text;
+      meta.appendChild(nm); meta.appendChild(me); meta.appendChild(tm);
+      body.appendChild(meta); body.appendChild(tx);
+      li.appendChild(av); li.appendChild(body); li.appendChild(del);
+      list.appendChild(li);
+    });
+    $("cmEmpty").hidden = arr.length > 0;
+    $("cmCount").textContent = String(arr.length);
+    $("statComments").textContent = String(arr.length);
+  }
+
+  $("cmList").addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".cm-del");
+    if (!btn) return;
+    var arr = comments(current);
+    arr.splice(parseInt(btn.getAttribute("data-i"), 10), 1);
+    write(EPS[current].keys.comments, JSON.stringify(arr));
+    paintComments(current);
+  });
+
+  $("cmForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var ta = $("cmInput"), text = ta.value.trim();
+    if (!text) return;
+    var arr = comments(current);
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    arr.unshift({ name: "나", text: text, at: d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) });
+    write(EPS[current].keys.comments, JSON.stringify(arr));
+    ta.value = "";
+    $("cmChars").textContent = "0 / 300";
+    paintComments(current);
+  });
+
+  $("cmInput").addEventListener("input", function () {
+    $("cmChars").textContent = $("cmInput").value.length + " / 300";
+  });
+
+  $("likeBtn").addEventListener("click", function () {
+    var ep = current, on = liked(ep), n = likeCount(ep);
+    write(EPS[ep].keys.liked, on ? "0" : "1");
+    write(EPS[ep].keys.likeCount, String(on ? Math.max(0, n - 1) : n + 1));
+    paintLikes(ep);
+    if (!on) {
+      var b = $("likeBtn");
+      b.classList.remove("pop");
+      void b.offsetWidth;
+      b.classList.add("pop");
+    }
+  });
+
+  /* ── episode menu ── */
+  var epBtn = $("epBtn"), epMenu = $("epMenu");
+  function closeMenu() { epMenu.hidden = true; epBtn.setAttribute("aria-expanded", "false"); }
+  epBtn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    var open = epMenu.hidden;
+    epMenu.hidden = !open;
+    epBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function (ev) {
+    if (!epMenu.hidden && !epMenu.contains(ev.target)) closeMenu();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeMenu();
+  });
+  epMenu.addEventListener("click", function (ev) {
+    var item = ev.target.closest(".ep-item[data-ep]");
+    if (!item) return;
+    location.hash = "#ep" + item.getAttribute("data-ep");
+    closeMenu();
+    window.scrollTo(0, 0);
+  });
+
+  /* ── routing ── */
+  function epFromHash() {
+    var m = /^#ep([1-3])$/.exec(location.hash || "");
+    return m ? m[1] : "1";
+  }
+
+  function show(ep) {
+    current = ep;
+    ORDER.forEach(function (n) {
+      $("view-" + n).hidden = n !== ep;
+    });
+    var d = EPS[ep];
+    $("epBadge").textContent = d.badge;
+    $("epTitle").innerHTML = d.titleHtml;
+    $("epDate").textContent = d.date;
+    $("pkK").textContent = d.pickK;
+    $("pkT").textContent = d.pickTitle;
+    $("epStar").textContent = d.star;
+    $("epViews").textContent = "조회 " + d.views;
+    $("cmInput").placeholder = d.placeholder;
+    Array.prototype.forEach.call(epMenu.querySelectorAll(".ep-item[data-ep]"), function (b) {
+      if (b.getAttribute("data-ep") === ep) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+
+    var idx = ORDER.indexOf(ep);
+    var prev = $("bbPrev"), next = $("bbNext"), ask = $("bbAsk");
+    if (idx > 0) {
+      prev.hidden = false;
+      prev.setAttribute("href", "#ep" + ORDER[idx - 1]);
+      prev.setAttribute("aria-label", ORDER[idx - 1] + "화로 이동");
+      prev.querySelector(".bb-ep-t").textContent = ORDER[idx - 1] + "화";
+    } else {
+      prev.hidden = true;
+    }
+    if (idx < ORDER.length - 1) {
+      ask.hidden = true;
+      next.hidden = false;
+      next.setAttribute("href", "#ep" + ORDER[idx + 1]);
+      next.setAttribute("aria-label", ORDER[idx + 1] + "화 보기");
+      $("bbNextT").textContent = ORDER[idx + 1] + "화 보기";
+    } else {
+      next.hidden = true;
+      ask.hidden = false;
+      ask.setAttribute("href", "#ep1");
+    }
+
+    paintLikes(ep);
+    paintComments(ep);
+  }
+
+  function route() {
+    var ep = epFromHash();
+    show(ep);
+    if (location.hash) {
+      var target = $("view-" + ep);
+      if (target) window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ── progress + scroll hint ── */
+  var bar = $("progressBar"), hint = $("scrollHint"), hinted = false;
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    bar.style.width = (p * 100).toFixed(2) + "%";
+    if (!hinted && window.scrollY > 260) { hint.classList.add("gone"); hinted = true; }
+    if (window.scrollY < 120) { hint.classList.remove("gone"); hinted = false; }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  $("toTop").addEventListener("click", function () { window.scrollTo(0, 0); });
+
+  var endList = $("endListBtn");
+  if (endList) {
+    endList.addEventListener("click", function () {
+      window.scrollTo(0, 0);
+      epMenu.hidden = false;
+      epBtn.setAttribute("aria-expanded", "true");
+      epBtn.focus();
+    });
+  }
+
+  $("bbComment").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    $("comments").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { $("cmInput").focus(); }, 320);
+  });
+
+  route();
+  window.scrollTo(0, 0);
+})();
+</script>
+</body>
+</html>
