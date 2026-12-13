@@ -16,7 +16,7 @@
     } catch (e) {}
   })();
 </script>
-<meta name="description" content="상장폐지 날, 2009년으로 회귀했다 — 1~10화 각 20컷(총 200컷) 공개. 상장폐지로 8억을 잃은 밤, 그는 2009년 3월 9일로 돌아왔다. 코스피가 마지막으로 밀린 날, 아무도 사지 않을 때 그는 샀다.">
+<meta name="description" content="상장폐지 날, 2009년으로 회귀했다 — 1~20화 각 20컷(총 400컷) 공개. 상장폐지로 8억을 잃은 밤, 그는 2009년 3월 9일로 돌아왔다. 1부는 바닥에서 산 2009년, 2부는 스마트폰과 차화정의 2010~2011년이다.">
 <title>상장폐지 날, 2009년으로 회귀했다</title>
 <style>
   /* ── tokens ───────────────────────────────────────────── */
@@ -134,7 +134,7 @@
     font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.02em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .tb-actions{margin-left:auto;display:flex;gap:2px;min-width:0}
+  .tb-actions{margin-left:auto;display:flex;gap:2px;flex:0 0 auto}
 
   /* ── 전광판 ticker ─────────────────────────────────────── */
   .ticker{
@@ -187,6 +187,7 @@
   :root[data-theme="dark"] .badge.free{color:var(--accent-2)}
   .badge.ongoing{color:#2f7a52;background:color-mix(in srgb,#3fa06a 16%,transparent);border-color:color-mix(in srgb,#3fa06a 30%,transparent)}
   :root[data-theme="dark"] .badge.ongoing{color:#7fd6a6}
+  .badge.part{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);border-color:var(--line-strong);letter-spacing:.02em}
   h1{
     margin:0 0 8px;
     font-family:var(--font-display);font-weight:400;
@@ -251,6 +252,17 @@
   .ep-item[aria-current="true"] .now{display:inline-flex}
   :root[data-theme="dark"] .ep-item .now{color:var(--accent-2)}
   .ep-menu .note{margin:6px 8px 4px;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .ep-part{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    margin:10px 8px 4px;padding:0 2px;
+    font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;
+  }
+  .ep-part:first-child{margin-top:4px}
+  .ep-part span{
+    display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;
+    background:var(--ink);color:var(--paper);font-size:10px;font-weight:800;letter-spacing:.1em;
+  }
+  .ep-part small{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:0}
 
   /* ── reader ───────────────────────────────────────────── */
   .reader{background:var(--paper-2)}
@@ -405,6 +417,11 @@
   .cta-sub{margin:10px 0 0;font-size:11.5px;color:var(--ink-3);font-weight:600}
   .end-mark.final{font-size:16px;letter-spacing:.2em;color:var(--ink-2)}
   .end-mark.final::before,.end-mark.final::after{display:none}
+  .part-end{
+    display:block;margin:8px auto 0;font-size:11px;font-weight:800;
+    letter-spacing:.06em;color:var(--accent-ink);
+  }
+  :root[data-theme="dark"] .part-end{color:var(--accent-2)}
   button.cta{width:100%;border:0;font-family:inherit;cursor:pointer}
   .cta.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line-strong);box-shadow:none}
   .next-final{pointer-events:none}
@@ -612,7 +629,8 @@
         <div class="badges">
           <span class="badge ep" id="epBadge">EP.01</span>
           <span class="badge free">무료</span>
-          <span class="badge ongoing">1~10화 · 200컷 · 연재 중</span>
+          <span class="badge part" id="epPart">1부 · 1~10화</span>
+          <span class="badge ongoing">1~20화 · 400컷 · 2부 완결</span>
         </div>
         <h1 id="epTitle">상장폐지 당일,<br>2009년 3월 9일로 돌아왔다</h1>
         <p class="byline">글·그림 <b>홀리쉣</b> · <span id="epDate">2026.12.11</span> 연재</p>
@@ -623,18 +641,19 @@
           <span class="dot" aria-hidden="true"></span>
           <span>댓글 <span id="statComments">0</span></span>
           <span class="dot" aria-hidden="true"></span>
-          <span>10화 · 200컷 공개</span>
+          <span>1~20화 · 400컷 공개</span>
         </div>
 
         <div class="ep-pick">
           <button class="ep-pick-btn" id="epBtn" type="button" aria-expanded="false" aria-controls="epMenu">
             <span class="pk-txt">
-              <span class="pk-k" id="pkK">1화</span>
+              <span class="pk-k" id="pkK">1부 · 1화</span>
               <span class="pk-t" id="pkT">상장폐지 당일, 2009년 3월 9일로 돌아왔다</span>
             </span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="ep-menu" id="epMenu" hidden>
+            <p class="ep-part"><span>1부</span>바닥에서 시작<small>1~10화 · 2009.3 – 2009.12</small></p>
             <button class="ep-item" type="button" data-ep="1">
               <span class="n">1</span>
               <span class="t">상장폐지 당일, 2009년 3월 9일로 돌아왔다<small>2026.12.11 · 20컷 · 30분</small></span>
@@ -685,12 +704,64 @@
               <span class="t">12월의 사표<small>2026.12.12 · 20컷 · 30분</small></span>
               <span class="now">읽는 중</span>
             </button>
-            <button class="ep-item" type="button" disabled>
+            <p class="ep-part"><span>2부</span>스마트폰과 차화정<small>11~20화 · 2010.1 – 2011.12</small></p>
+            <button class="ep-item" type="button" data-ep="11">
               <span class="n">11</span>
-              <span class="t">1월, 다시 사는 법<small>2부 · 11화 · 준비 중</small></span>
+              <span class="t">1월, 다시 사는 법<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="12">
+              <span class="n">12</span>
+              <span class="t">손안의 컴퓨터<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="13">
+              <span class="n">13</span>
+              <span class="t">5월 6일, 남들이 버린 것을 산다<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="14">
+              <span class="n">14</span>
+              <span class="t">회장의 식탁<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="15">
+              <span class="n">15</span>
+              <span class="t">차화정<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="16">
+              <span class="n">16</span>
+              <span class="t">2,009<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="17">
+              <span class="n">17</span>
+              <span class="t">예금자보호 한도 5,000만 원<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="18">
+              <span class="n">18</span>
+              <span class="t">3월 11일<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="19">
+              <span class="n">19</span>
+              <span class="t">8월 9일<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <button class="ep-item" type="button" data-ep="20">
+              <span class="n">20</span>
+              <span class="t">청람자산운용<small>2026.12.13 · 20컷 · 30분</small></span>
+              <span class="now">읽는 중</span>
+            </button>
+            <p class="ep-part"><span>3부</span>모바일·바이오·비트코인<small>21화~ · 준비 중</small></p>
+            <button class="ep-item" type="button" disabled>
+              <span class="n">21</span>
+              <span class="t">박스권의 법칙<small>3부 · 21화 · 준비 중</small></span>
               <span class="now">준비 중</span>
             </button>
-            <p class="note">1~10화 200컷 공개 · 2부 11화 준비 중</p>
+            <p class="note">1~20화 400컷 공개 · 2부 완결 · 3부 21화 준비 중</p>
           </div>
         </div>
       </div>
@@ -968,6 +1039,7 @@
 
     <section class="end">
       <span class="end-mark">1화 끝 · 20컷</span>
+      
       <p class="end-line">여기가, 바닥이었다.<br>나는 그 바닥에서 샀다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -994,7 +1066,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         2화 바로 읽기
       </a>
-      <p class="cta-sub">1화 끝 · 다음 2화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">1화 끝 · 다음 2화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -1245,6 +1317,7 @@
 
     <section class="end">
       <span class="end-mark">2화 끝 · 20컷</span>
+      
       <p class="end-line">한 달하고 스무 하루.<br>3,000만 원이 4,600만 원이 됐다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -1271,7 +1344,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         3화 바로 읽기
       </a>
-      <p class="cta-sub">2화 끝 · 다음 3화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">2화 끝 · 다음 3화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -1524,6 +1597,7 @@
 
     <section class="end">
       <span class="end-mark">3화 끝 · 20컷</span>
+      
       <p class="end-line">아무도 안 읽는 리포트는,<br>1년 뒤에 다들 읽는다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -1550,7 +1624,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         4화 바로 읽기
       </a>
-      <p class="cta-sub">3화 끝 · 다음 4화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">3화 끝 · 다음 4화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -1798,6 +1872,7 @@
 
     <section class="end">
       <span class="end-mark">4화 끝 · 20컷</span>
+      
       <p class="end-line">8,500만. 1억까지, 1,500.<br>그건 숫자가 아니라, 선이었다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -1824,7 +1899,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         5화 바로 읽기
       </a>
-      <p class="cta-sub">4화 끝 · 다음 5화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">4화 끝 · 다음 5화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -2078,6 +2153,7 @@
 
     <section class="end">
       <span class="end-mark">5화 끝 · 20컷</span>
+      
       <p class="end-line">6월의 코스닥은 시끄러웠다.<br>나는, 조용한 것을 들고 있었다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -2104,7 +2180,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         6화 바로 읽기
       </a>
-      <p class="cta-sub">5화 끝 · 다음 6화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">5화 끝 · 다음 6화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -2342,6 +2418,7 @@
 
     <section class="end">
       <span class="end-mark">6화 끝 · 20컷</span>
+      
       <p class="end-line">터지는 날, 나는 팔지 않는다.<br>계좌는 1억 3,000만.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -2368,7 +2445,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         7화 바로 읽기
       </a>
-      <p class="cta-sub">6화 끝 · 다음 7화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">6화 끝 · 다음 7화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -2604,6 +2681,7 @@
 
     <section class="end">
       <span class="end-mark">7화 끝 · 20컷</span>
+      
       <p class="end-line">그는 사과하지 않았다.<br>대신, 명함을 꺼냈다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -2630,7 +2708,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         8화 바로 읽기
       </a>
-      <p class="cta-sub">7화 끝 · 다음 8화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">7화 끝 · 다음 8화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -2877,6 +2955,7 @@
 
     <section class="end">
       <span class="end-mark">8화 끝 · 20컷</span>
+      
       <p class="end-line">그가 산 1억 2,000만 원어치를,<br>받아줄 사람이 없었다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -2903,7 +2982,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         9화 바로 읽기
       </a>
-      <p class="cta-sub">8화 끝 · 다음 9화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">8화 끝 · 다음 9화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -3149,6 +3228,7 @@
 
     <section class="end">
       <span class="end-mark">9화 끝 · 20컷</span>
+      
       <p class="end-line">박진우의 계좌에서, 8억이 사라졌다.<br>자기 돈은 1억 2,000만이었다.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
@@ -3175,7 +3255,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         10화 바로 읽기
       </a>
-      <p class="cta-sub">9화 끝 · 다음 10화 · 1~10화 200컷 공개</p>
+      <p class="cta-sub">9화 끝 · 다음 10화 · 1~20화 400컷 공개</p>
     </section>
 
   </div>
@@ -3429,21 +3509,2898 @@
 
     <section class="end">
       <span class="end-mark">10화 끝 · 20컷</span>
+            <span class="part-end">1부 완결 · 1~10화 · 2009.3 – 2009.12 · 200컷</span>
       <p class="end-line">그때는 몰랐다.<br>그 부채가, 17년 뒤 내 회사를 접으러 온다는 걸.</p>
 
       <nav class="ep-nav" aria-label="회차 이동">
         <a href="#ep9">‹ 9화 다시 보기</a>
         <span class="is-off">현재 화 · 10화</span>
-        <span class="is-off">2부 준비 중</span>
+        <a href="#ep11">11화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep11" aria-label="11화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep11-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">11화 · 20컷</span>
+            <h3>1월, 다시 사는 법</h3>
+            <p>1년 전 찢긴 원고가, 표준이 된다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep11">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        11화 바로 읽기
+      </a>
+      <p class="cta-sub">10화 끝 · 다음 11화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 11화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-11" hidden>
+    <div class="reader" id="reader-11">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2010년 1월 초, 새벽. 여의도 뒷골목 2층 사무실 앞. 코트를 입은 도훈이 사다리에 올라가 글자 없는 금속 간판을 볼트로 조이고, 윤서아가 아래에서 사다리를 잡고 올려다본다. 서리 내린 보도, 막 켜진 가로등, 건물 사이로 주황 새벽.">
+          <figcaption class="narration"><b>2010년 1월.</b><br>간판부터 걸었다. 글자는 아직 없었다.</figcaption>
+          <span class="sfx" aria-hidden="true">드릴 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="12평 사무실의 아침. 바닥에 앉아 상자에서 바인더를 꺼내는 윤서아, 창가에 서서 지붕들을 내려다보는 도훈. 책상 위에 글자 없는 통장과 흰 봉투 두 장, 계산기. 금빛 아침 햇빛이 낡은 바닥에 길게 들어온다.">
+          <figcaption class="narration">청람리서치. 직원 둘, 책상 둘, 12평.</figcaption>
+          <span class="sfx" aria-hidden="true">테이프 뜯는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>여기서, 뭘 하죠?</p>
+          <p class="bubble left"><span class="who">강도훈</span>남의 돈을 굴립니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 클로즈업. 흰 봉투 두 장 위에 글자 없는 작은 통장이 놓여 있고, 옆에 계산기와 표·화살표·동그라미만 그려진 노트. 도훈의 오른손이 책상 끝에 놓여 있고 실버 손목시계가 금빛을 받는다.">
+          <figcaption class="narration">맡긴 돈 3,000만 원.<br>내 돈 2억 4,000만 원.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">이 2억 7,000만 원이, 올해의 전부입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아가 흰 보드에 붉은 계단 그래프와 위쪽 화살표를 그리고 있다. 글자와 숫자는 없다. 도훈이 책상을 걸터앉아 서류를 든 채 그녀를 본다. 창밖은 겨울 오전, 사무실은 아직 상자가 쌓여 있다.">
+          <span class="sfx" aria-hidden="true">마커 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>제 몫은요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>수익의 20퍼센트. 제가 틀리면, 제 돈에서 갚습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 문간. 안경 쓴 50대 후반 지점장이 문을 열고 들어와 방을 둘러보며 쓴웃음을 짓는다. 책상 위에는 그가 놓고 온 종이봉투의 귤이 보인다. 도훈이 허리를 숙여 맞고, 윤서아가 책상 뒤에서 두 손을 모아 인사한다.">
+          <figcaption class="narration">1월 4일. 첫 고객이, 직접 왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">문 열리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">지점장</span>12평이라더니, 진짜 12평이군.</p>
+          <p class="bubble left"><span class="who">강도훈</span>넓히겠습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="1월 27일 밤의 사무실. 모니터 두 대만 켜져 있다. 도훈이 수화기를 어깨에 끼고 화면에 몸을 기울이고, 코트를 벗지 않은 윤서아가 의자를 붙여 앉아 펜을 든 채 같은 화면을 본다. 창밖은 검은 여의도 야경.">
+          <figcaption class="narration"><b>2010년 1월 27일.</b><br>샌프란시스코에서, 애플이 뭔가를 꺼냈다.</figcaption>
+          <span class="sfx" aria-hidden="true">전화 잡음</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이게… 뭐예요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="모니터 유리 클로즈업. 화면에는 얇고 둥근 판 하나가 푸르게 빛날 뿐, 글자도 숫자도 없다. 어두운 유리에 도훈의 눈과 콧등이 흐릿하게 비친다. 화면 빛이 얼굴에만 닿는다.">
+        </div>
+        <div class="say">
+          <p class="bubble left">컴퓨터가 아니에요. 종이예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤, 마주 앉은 두 사람. 윤서아가 계산기를 두드리고, 도훈이 펜으로 노트의 한 칸을 짚는다. 노트에는 칸과 화살표와 동그라미만 있다. 옆에는 글자 없는 부품 목록 뭉치. 스탠드 불빛과 모니터의 푸른 빛이 섞인다.">
+          <span class="sfx" aria-hidden="true">계산기 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>이거 하나 팔리면, 부품 회사가 다 오릅니까?</p>
+          <p class="bubble left"><span class="who">강도훈</span>부품이 300개 들어갑니다. 300개를 만드는 회사가, 다 오릅니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="새벽의 사무실. 도훈이 셔츠 차림으로 창가에 서서 동쪽 하늘을 본다. 하늘이 주황과 금색으로 번지고, 창턱에는 김이 오르는 종이컵. 바닥에 길게 누운 그림자, 뒤로 어두운 책상들.">
+          <figcaption class="narration">1회차의 나는 그날, 뉴스만 봤다.<br>이번엔, 달랐다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="증권사 창구. 도훈이 글자 없는 빈 줄 서식에 도장을 찍는다. 유리 너머 젊은 여직원이 놀란 얼굴로 그를 올려다보고, 옆 직원이 고개를 돌린다. 형광등과 겨울 창빛.">
+          <figcaption class="narration">1월 28일. 담보의 두 배를, 신용으로 얹었다.</figcaption>
+          <span class="sfx" aria-hidden="true">도장 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">직원</span>두 배를… 담보로 잡으신다고요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>3월까지 씁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="1월 말의 사무실. 윤서아가 보드의 붉은 계단을 한 칸 더 올려 그리고, 도훈이 책상에서 전화를 받으며 화살표만 그린 노트를 본다. 창밖은 맑은 겨울, 전기포트에서 김이 오른다.">
+          <figcaption class="narration">1월의 마지막 주, 애플이 올랐다.<br>부품 회사는 더 올랐다.</figcaption>
+          <span class="sfx small" aria-hidden="true">전화벨</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>또 올랐어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>아직 2월입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월의 아침. 창으로 금빛 역광이 쏟아지는 사무실. 도훈이 마우스 위에서 손을 멈춘 채 모니터를 본다. 문을 열고 들어온 윤서아가 서류 뭉치를 안은 채 발을 멈추고 그를 본다. 바닥에 긴 창틀 그림자.">
+          <figcaption class="narration"><b>4월 2일.</b><br>아침에, 계좌를 열었다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 옆얼굴 클로즈업. 모니터에는 붉은 기둥들이 오르고 가로선 하나가 그어져 있을 뿐, 숫자는 없다. 붉은 빛이 뺨과 눈에 번진다. 얇은 입술이 조금 벌어지고 눈썹이 모인다.">
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>3억 6,000만 원.</p>
+          <p class="bubble right"><span class="who">윤서아</span>9개월 전엔, 3,000만 원이었는데요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아가 의자에 깊이 앉아 안경을 벗어 책상 위에 접어 놓았다. 한 손은 책상에 힘없이 놓여 있고 눈은 내려가 있다. 뒤로 붉은 계단 그래프가 그려진 보드, 옆으로 금빛 창빛.">
+          <figcaption class="narration">그녀가 처음으로, 숫자보다 표정이 먼저 왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>…이제, 뭐 하죠?</p>
+          <p class="bubble left"><span class="who">강도훈</span>이제 사람을 봅니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="대학병원 건강검진센터 접수창구. 도훈이 글자 없는 빈 줄 서식을 창구로 밀어 넣는다. 파란 유니폼을 입은 중년 여직원이 안경 너머로 놀라 그를 본다. 뒤로 휠체어와 기다리는 노인, 연녹색 벽과 빈 안내판.">
+          <figcaption class="narration">그날 오후, 대학병원 건강검진센터에 예약을 넣었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">프린터</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">직원</span>종합검진은… 예약금이 따로 있습니다.</p>
+          <p class="bubble left"><span class="who">강도훈</span>제일 좋은 걸로 해주세요. 금요일 오전으로요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="오후 금빛이 드는 사무실 창가. 도훈이 휴대폰을 귀에 대고 창틀에 한 손을 얹은 채 고개를 조금 숙이고 있다. 입꼬리가 아주 조금 올라가 있다. 뒤로 책상과 모니터, 보드.">
+          <span class="sfx" aria-hidden="true">통화 연결음</span>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>엄마. 이번 주 금요일, 서울 좀 올라오세요.</p>
+          <p class="bubble right"><span class="who">어머니</span>무슨 일인데. 바쁘잖아.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="대학병원 로비. 꽃무늬 블라우스에 가디건, 두꺼운 패딩을 입은 어머니가 보자기에 싼 반찬통을 두 손으로 안고 높은 천장과 긴 복도를 불안하게 올려다본다. 뒤에 도훈이 손을 등에 대고 접수처로 안내한다. 멀리 휠체어와 간호사.">
+          <figcaption class="narration">1회차에 나는, 이 병원비를 못 냈다.</figcaption>
+          <span class="sfx" aria-hidden="true">병원 안내 방송</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이런 데까진 안 와도 되는데. 몸은 멀쩡해.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="검진실 앞 복도. 어머니가 보자기에 싼 반찬통을 가슴 앞으로 들어 올려 도훈에게 내민다. 도훈이 고개를 숙인 채 두 손을 아래로 펴서 받을 자세를 하고 있다. 뒤로 빈 대기 의자들과 뿌연 유리문, 따뜻한 오후 빛.">
+          <figcaption class="narration"><b>병원비가 아니라, 시간을 샀다.</b></figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이거, 데워 먹어. 추우니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="태강증권 로비. 대리석 바닥과 황동 엘리베이터 문. 무테 안경에 빨간 넥타이를 맨 40대 중반 오현철이 두 손을 등 뒤로 잡고 서류 케이스를 팔에 끼운 채 어깨 너머로 얇은 웃음을 짓는다. 반 걸음 뒤에 새 정장 차림의 박진우가 글자 없는 사원증을 목에 걸고 능글맞게 로비를 둘러본다.">
+          <figcaption class="narration">4월 중순. 태강증권 리서치센터에, 새 팀장이 왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">엘리베이터 벨</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기선 실적만 보면 됩니다. 8억 잃은 얘기는, 하지 마시고요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep11-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="해질녘 사무실. 도훈이 창가에서 글자 없는 크림색 명함을 손끝으로 집어 들고 굳은 얼굴로 본다. 앞쪽 책상에 앉은 윤서아가 몸을 돌려 그를 올려다본다. 창밖 여의도 지붕 위로 주황 노을, 바닥에 긴 그림자.">
+          <figcaption class="narration">그 선배가, 태강으로 갔다.<br>오현철 밑으로.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>박진우 씨래요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>…그 회사는, 남의 리포트로 삽니다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">11화 끝 · 20컷</span>
+      
+      <p class="end-line">그 선배가, 태강으로 갔다.<br>오현철 밑으로.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep10">‹ 10화 다시 보기</a>
+        <span class="is-off">현재 화 · 11화</span>
+        <a href="#ep12">12화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep12" aria-label="12화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep12-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">12화 · 20컷</span>
+            <h3>손안의 컴퓨터</h3>
+            <p>오현철의 협박은, 두 달째 소식이 없었다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep12">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        12화 바로 읽기
+      </a>
+      <p class="cta-sub">11화 끝 · 다음 12화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 12화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-12" hidden>
+    <div class="reader" id="reader-12">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2010년 3월 아침, 여의도 뒷골목 2층 청람리서치 사무실. 철제 책상 두 개, 서류가 꽂힌 낮은 서가, 옆 탁자엔 베이지색 프린터. 창가에서 윤서아가 갓 찍혀 따뜻한 종이 뭉치를 들고 서 있고, 도훈이 책상에 앉아 그쪽을 본다. 창밖 새벽 주황빛이 두 사람 뒤로 역광으로 쏟아진다.">
+          <figcaption class="narration"><b>2010년 3월.</b><br>청람리서치, 두 번째 봄.</figcaption>
+          <span class="sfx" aria-hidden="true">프린터 돌아가는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="저녁 무렵 전자제품 매장 앞. 유리 진열장 안에 검은 판형 휴대폰들이 세워져 있고 화면은 어둡고 비어 있다. 유리에 비친 사람들 여럿이 안을 들여다보고, 한 사람이 손가락으로 가리킨다. 화면 앞쪽 오른편에 짙은 회색 코트를 입은 도훈이 반쯤 옆모습으로 서서 진열장을 본다. 주황 노을이 역광으로 깔린다.">
+          <figcaption class="narration">3월, 삼성전자가 ‘손안의 컴퓨터’를 꺼냈다.<br>갤럭시S. 아이폰이 서 있던 자리에, 또 하나가 들어왔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성웅성</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">구경꾼</span>저게 전화기야, 컴퓨터야?</p>
+          <p class="bubble left"><span class="who">강도훈</span>둘 다예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="청람리서치 책상 맞은편. 도훈이 두툼하게 제본한 리포트를 책상 위로 밀어 윤서아 앞에 놓는다. 표지는 글자 없이 눌린 빈 면에 흐릿한 막대 그래프와 꺾은선만. 윤서아가 앉아 그 표지를 내려다본다. 뒤로 큰 창의 주황 아침 빛.">
+          <figcaption class="narration">그날 밤, 나는 1년 전 찢긴 원고를 다시 책상 위에 올렸다.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 미끄러지는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>1호 리포트. 네 이름으로 나갑니다.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…이거, 폐기된 원고예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 클로즈업. 턱선 단발, 일자 앞머리, 얇은 은테 안경. 안경 너머 눈이 붉게 젖어 있고 입술을 다물고 있다. 창밖 주황빛이 머리카락 가장자리를 태우듯 역광으로 감싸고, 얼굴 한쪽은 부드러운 그늘.">
+        </div>
+        <div class="say">
+          <p class="bubble right">1년 전엔, 아무도 안 읽었어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="프린터 옆 탁자를 비스듬히 내려다본 화면. 갓 찍혀 아직 따뜻한 리포트 뭉치가 가지런히 쌓여 있고, 표지에는 글자 없이 흐릿한 막대 그래프만. 프린터 배출구에 종이가 반쯤 걸려 있다. 금빛 아침 빛에 종이 먼지가 떠다닌다. 사람과 손은 없다.">
+          <figcaption class="narration">3월 말. 스무 부를 찍었다.</figcaption>
+          <span class="sfx" aria-hidden="true">프린터 배출 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>스무 부면… 너무 적지 않아요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>읽을 사람에게만 보내면 됩니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상을 바로 위에서 내려다본 화면. 제본한 리포트 더미 옆에 흰 봉투들이 부채처럼 가지런히 놓여 있고, 봉투 앞면은 전부 글자 없이 빈 면. 그 옆에 만년필 하나가 비스듬히 놓여 있다. 창으로 든 금빛이 종이 결을 비스듬히 훑는다. 손은 보이지 않는다.">
+          <figcaption class="narration">봉투에는 이름만 적었다.<br>증권사 리서치센터, 스무 곳.</figcaption>
+          <span class="sfx" aria-hidden="true">봉투 겹치는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="대형 증권사 리서치센터의 열린 사무실. 책상 여러 줄, 낡은 CRT 모니터와 서류 더미. 분석가 네 명이 모여 서 있고, 그중 한 사람이 얇은 리포트를 펼쳐 든 채 인상을 찌푸리며 읽는다. 다른 한 사람이 어깨 너머로 들여다보고, 긴 머리를 묶은 여성도 곁에 서 있다. 창으로 아침 빛, 금빛 먼지.">
+          <figcaption class="narration"><b>일주일 뒤.</b><br>전화가 오기 시작했다.</figcaption>
+          <span class="sfx" aria-hidden="true">키보드 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">애널리스트 1</span>이거 누가 쓴 거야?</p>
+          <p class="bubble right"><span class="who">애널리스트 2</span>청람? 들어본 적 없는데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 두 장의 리포트를 바로 위에서 내려다본 화면. 왼쪽과 오른쪽 종이의 판면과 흐릿한 막대 그래프, 빈 줄 배치가 거의 같다. 각 장의 한 줄이 붉은 형광펜으로 그어져 있다. 글자는 전혀 없다. 형광펜 하나가 대각선으로 놓여 있고, 창의 주황빛이 종이 오른쪽을 물들인다.">
+          <figcaption class="narration">어느 대형사의 리포트였다.<br>문장이, 같았다.</figcaption>
+          <span class="sfx" aria-hidden="true">형광펜 긋는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="유리벽 회의실. 긴 테이블에 분석가들이 앉아 있고, 중간 간부가 서서 얇은 리포트를 높이 들어 보이며 말한다. 다른 손은 바지 주머니에 넣고 있다. 앉은 사람들의 얼굴에는 당혹과 불편이 섞인다. 테이블 위엔 리포트들이 펼쳐져 있다. 유리벽 너머 사무실이 흐릿하고, 창밖 빛이 금빛으로 비낀다.">
+          <span class="sfx" aria-hidden="true">서류 넘기는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">리서치팀장</span>우리 리포트랑 같은 문장이 세 개예요.</p>
+          <p class="bubble right"><span class="who">애널리스트</span>출처를 밝혀야죠.</p>
+          <p class="bubble right"><span class="who">리서치팀장</span>밝히면, 우리가 베낀 게 됩니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="낮은 앵글로 본 증권사 객장. 커다란 벽 전광판에 붉은 계단 그래프가 화면 위까지 올라가 있고 숫자는 없다. 사람들이 드문드문 서서 올려다본다. 반대편 높은 창으로 새벽 주황빛이 쏟아져 사람들의 어깨를 금빛으로 태운다. 낮은 천장의 형광등, 탁한 공기.">
+          <figcaption class="narration"><b>2010년 4월.</b><br>코스피가 1,700을 넘었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성웅성</span>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="청람리서치 사무실. 책상 위에 제본 리포트와 봉투 더미가 쌓여 있고, 옆에 전화기와 빈 종이컵. 윤서아가 의자에 앉아 리포트 한 부를 무릎에 올리고, 도훈이 책상 모서리에 기대어 선 채 그녀를 본다. 뒤로 큰 창의 주황 역광.">
+          <figcaption class="narration">리포트를 인용한 리포트가, 열한 개가 됐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>1년 전에 찢긴 문장이, 이제 시장 표준이에요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>표준은 좋은 말이 아니에요. 다들 그대로 베낀다는 뜻이니까.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="큰 창가에 선 윤서아. 리포트 한 부를 두 팔로 가슴에 안고, 안경을 쓴 채 눈시울이 붉다. 눈물 한 줄기가 금빛 역광을 받아 반짝인다. 창밖은 여의도 지붕들. 사무실 안은 어둡고 그녀의 윤곽만 빛난다.">
+          <figcaption class="narration">그녀가 안경을 벗지 않고 울었다.<br>처음 봤다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">미안해요. 안 울려고 했는데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 미디엄 클로즈업. 짧은 옆가르마 흑발, 두꺼운 일자 눈썹, 좁은 외눈꺼풀 눈, 옅은 수염 자국. 표정은 차분하고 눈은 창밖 빛을 받는다. 짙은 회색 정장에 흰 셔츠, 왼손목 실버 시계가 프레임 아래에서 빛난다. 뒤로 흐릿한 창과 금빛 역광.">
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>울 일은 아직 안 끝났어요.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…네?</p>
+          <p class="bubble left"><span class="who">강도훈</span>이건 1호예요. 2호가 더 큽니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="노트 한 장을 바로 위에서 내려다본 화면. 글자 없이 빈 네모와 화살표만으로 그린 도표. 가운데 큰 둥근 사각형(휴대폰 윤곽)을 중심으로 작은 네모들이 사방으로 이어져 있고, 선들이 서로 연결되어 있다. 옆에 만년필이 놓여 있다. 손은 없다. 책상은 금빛 아침 빛을 받는다.">
+          <figcaption class="narration">다음 리포트는 부품이었다.<br>손안의 컴퓨터를 만드는 회사들.</figcaption>
+          <span class="sfx" aria-hidden="true">펜 긋는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>이건… 지도예요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>생태계예요. 폰 하나에 회사 수십 개가 붙어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="여의도 거리 인도. 양쪽으로 벚꽃이 만개해 터널을 이루고, 꽃잎이 날린다. 짙은 회색 정장의 남자와 회색 조끼 차림의 단발 여자가 나란히 카메라 쪽을 등지고 걷는다. 길게 늘어진 두 그림자와, 나무 사이로 낮게 드는 주황 역광. 2010년식 건물들.">
+          <figcaption class="narration">4월의 여의도는, 벚꽃이 미친 듯이 피었다.</figcaption>
+          <span class="sfx" aria-hidden="true">바람에 꽃잎</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>회사는 당신한테 사과 안 해요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>시장이 사과할 거예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="태강증권 리서치센터장실. 높은 층 큰 창에 여의도 스카이라인이 걸려 있다. 40대 중반의 날렵한 오현철이 무거운 원목 책상 뒤 가죽 의자에 앉아 턱을 조금 들고 올려다보고, 박진우가 책상 앞에 서서 얇은 가죽 서류 케이스를 옆에 든 채 고개를 조금 숙인다. 오현철의 네이비 핀스트라이프 정장과 붉은 넥타이, 박진우의 광택 나는 네이비 정장과 넓은 무늬 넥타이. 벽의 액자는 글자 없이 빈 도표만.">
+          <figcaption class="narration"><b>같은 시각, 태강증권 18층.</b></figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">박진우</span>센터장님, 이거 보셨어요?</p>
+          <p class="bubble right"><span class="who">오현철</span>앉아.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="오현철의 미디엄 클로즈업. 회색이 섞인 짧은 스포츠머리, 각진 턱, 무테 안경, 얇은 입술. 고개를 숙여 책상 위 리포트를 내려다보고, 입꼬리가 굳어 있다. 프레임 아래쪽에 제본된 얇은 리포트의 윗모서리만 걸린다. 손은 보이지 않는다. 창밖 빛이 안경알에 걸린다.">
+          <span class="sfx" aria-hidden="true">종이 넘김</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">…이 문장, 내가 아는 문장이네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 건너편에서 본 낮은 앵글. 프레임 왼쪽 가까이에 오현철의 옆얼굴과 등이 크게 잡혀 있고, 책상 위에는 두툼한 리포트가 막 내리꽂혀 활짝 펼쳐진 채 종이가 옆으로 흩날린다. 종이컵이 넘어가 굴러가고, 흰 장들이 공중에 떠 있다. 책상 맞은편 박진우가 저도 모르게 상체를 젖히며 팔을 들어 막는다. 창밖 주황빛이 책상 위로 비낀다.">
+          <span class="sfx small" aria-hidden="true">탁</span>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="오현철의 얼굴 클로즈업. 무테 안경 너머 눈이 차갑게 정면을 향하고, 얇은 입술만 아주 작게 서늘하게 올라가 있다. 각진 턱과 날렵한 40대 중반의 얼굴. 한쪽 안경알에 창빛이 가느다랗게 걸린다. 뒤로 흐릿한 여의도 스카이라인과 네이비 핀스트라이프 깃, 붉은 타이.">
+        </div>
+        <div class="say">
+          <p class="bubble right">그 리포트, 원래 우리 센터 것이었어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep12-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="센터장실 전경. 오현철이 가죽 의자에 깊이 기대어 다리를 꼬고, 책상 위엔 흩어진 리포트 장들이 글자 없이 널려 있다. 박진우가 책상 앞에 굳어 서서 두 손을 등 뒤로 감췄다. 큰 창으로 주황 노을이 들어와 두 사람의 그림자가 길게 바닥에 눕는다. 무거운 침묵.">
+          <figcaption class="narration">1년 전, 아무도 안 읽던 원고.<br>이제 원본을 아는 사람은, 둘뿐이었다.</figcaption>
+          <span class="sfx" aria-hidden="true">시계 초침 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">원본 갖고 있겠죠?</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">12화 끝 · 20컷</span>
+      
+      <p class="end-line">1년 전, 아무도 안 읽던 원고.<br>이제 원본을 아는 사람은, 둘뿐이었다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep11">‹ 11화 다시 보기</a>
+        <span class="is-off">현재 화 · 12화</span>
+        <a href="#ep13">13화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep13" aria-label="13화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep13-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">13화 · 20컷</span>
+            <h3>5월 6일, 남들이 버린 것을 산다</h3>
+            <p>여기선 밥을 먹지. 위층에, 내 식탁이 있네</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep13">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        13화 바로 읽기
+      </a>
+      <p class="cta-sub">12화 끝 · 다음 13화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 13화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-13" hidden>
+    <div class="reader" id="reader-13">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2010년 5월 6일 아침. 청람리서치 2층 사무실. 창가 책상에 앉은 강도훈의 옆모습, 식어 버린 종이컵 커피. 큰 유리창 너머로 여의도의 아침, 금빛과 회색이 섞인 빛. 형광등은 꺼져 있고 창빛만.">
+          <figcaption class="narration"><b>2010년 5월 6일.</b><br>오현철의 협박은, 두 달째 소식이 없었다.<br>대신 유럽에서, 공포가 왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">창밖 차 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 벽걸이 TV 화면 가득, 글자 없는 푸른 사선과 아래로 꺾여 내려간 화살표만. 화면 앞에 선 도훈의 옆얼굴, 푸른 빛이 얼굴 한쪽에.">
+          <figcaption class="narration">코스피 1,700에서 1,600 아래로.<br>하루에 1.98퍼센트. 유럽에서 온 공포가 지수를 밀어냈다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">예상보다, 이틀 빨랐네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아가 출력물 뭉치를 안고 사무실 문을 열고 들어선다. 단발, 은테 안경, 회색 조끼. 문가에 서서 도훈을 본다. 도훈은 의자를 돌려 그녀를 본다.">
+          <figcaption class="narration">서아는 문을 열자마자 말했다.</figcaption>
+          <span class="sfx" aria-hidden="true">문 열리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>다우가 밤새 무너졌어요. 유럽 은행들, 줄줄이 문 닫는대요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>그래서 지금, 모두가 팔고 있고요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 증권사 객장 전경. 커다란 벽 전광판은 글자 없이 짙은 청색 화면에 푸른 지그재그 하락선과 아래 화살표로만 가득. 의자에서 일어나 주문하는 사람들, 뒷머리와 어깨. 한 중년 남자가 머리를 감싸 쥐고 서 있고, 보라색 겉옷의 여성이 가방을 움켜쥔 채 서류를 들고 있다. 낮은 천장 형광등, 탁한 공기.">
+          <figcaption class="narration">9시 40분. 객장은 한 방에 팔아 버리려는 사람들로 가득했다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성거림</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">1,500까지 간다더라! 다 팔아!</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="늙은 투자자의 손 클로즈업. 매도 주문표를 쥔 손이 떨린다. 종이에는 흐릿한 빈 줄과 인주 자국만, 글자 없음. 소매는 낡은 트렌치코트, 손등에 굵은 핏줄.">
+          <figcaption class="narration">누구는 울고, 누구는 전화를 걸고, 누구는 주문표 위에서 손을 떨었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이번엔 진짜 끝이야. 그리스가 나라를 팔아도 못 막아.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="HTS 단말기 화면 클로즈업. 화면 가득 푸른 사선이 아래로 꺾여 내려가고 작은 사각 창들만, 숫자와 글자 전혀 없음. 화면 앞 도훈의 오른손이 마우스 위에 얹혀 있고 무표정한 턱선이 화면 빛을 받는다.">
+          <figcaption class="narration">나는 그 자리에서, 현금을 셌다.</figcaption>
+          <span class="sfx" aria-hidden="true">마우스 딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">사흘에 나눠서 사면 된다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 펼친 노트 클로즈업. 노트에는 글자와 숫자 대신 손으로 그린 표, 위로 향한 화살표, 동그라미, 짧은 선만. 도훈의 검지가 표의 한 칸을 짚고 있다. 옆에 은색 만년필과 식은 커피.">
+          <figcaption class="narration">2009년 3월 9일. 2009년 11월. 그리고 오늘.<br>공포에 사는 날은, 언제나 화면이 제일 파랗다.</figcaption>
+          <span class="sfx" aria-hidden="true">연필 긁는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아가 도훈의 책상 앞에 서서 팔짱을 끼고 그를 내려다본다. 입술을 다물고 눈썹이 살짝 모인, 긴장한 얼굴. 도훈은 의자에 앉아 고개를 들어 그녀를 본다. 책상 위 서류 뭉치.">
+          <figcaption class="narration">떨리는 사람에게 필요한 건 확신이 아니라, 순서였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>지금 사면, 더 떨어지면요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>더 떨어져야 사죠. 한 번에 다 안 삽니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 안. 도훈이 책상에 앉아 등을 보인 채 푸른 화면의 모니터를 바라본다. 키보드와 마우스에 얹힌 손, 창밖 회색 아침빛, 벽에 붙은 자료들, 종이 상자, 바닥에 고인 푸른 빛.">
+          <figcaption class="narration">오전 열 시. 예수금의 30퍼센트를 넣었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">1차. 삼십 프로.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="객장 안, 도훈이 회색 의자에 앉아 전광판을 올려다본다. 주변 사람들은 서서 떠들고, 옆자리 두 남자가 그를 흘깃보며 낮게 수군댄다. 푸른 사선이 사람들 얼굴에 반사된다. 중간 크기 미디엄 샷.">
+          <figcaption class="narration">옆자리 사람들이, 나를 한 번씩 봤다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">옆 남자</span>저 사람, 지금 사는 거야?</p>
+          <p class="bubble right"><span class="who">다른 남자</span>미쳤나 봐.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="오후의 사무실. 도훈이 단말기 앞에 서서 주문을 넣고, 다른 손에는 접힌 주문표. 창밖 빛이 금빛으로 기울기 시작. 책상에 흩어진 서류와 종이컵. 그의 그림자가 벽에 길게.">
+          <figcaption class="narration">오후 두 시. 남은 현금의 절반을 또 넣었다.<br>공포는 하루에 끝나지 않으니까.</figcaption>
+          <span class="sfx small" aria-hidden="true">딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">2차. 마흔.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 책상. 2009년 자료가 두툼하게 꽂힌 바인더와 계산기, 검은 화면의 스마트폰이 놓여 있다. 그녀가 바인더에서 고개를 들어 도훈을 본다. 안경 너머 눈이 처음으로 흔들린다. 늦은 오후 창빛.">
+          <figcaption class="narration">서아는 그날 밤, 작년 자료를 처음부터 다시 읽었다.</figcaption>
+          <span class="sfx" aria-hidden="true">바인더 넘기는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>2009년 3월에 사흘, 11월에 사흘. 두 번 다 그랬네요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>사람이 안 변하니까. 패턴도 안 변합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="해질 무렵 사무실 창가. 두 사람이 나란히 서서 창밖을 본다. 도훈의 짙은 회색 정장 어깨, 윤서아의 회색 조끼 차림. 창으로 주황 금빛이 쏟아지고 두 사람의 그림자가 바닥에 길게. 등 뒤 사무실은 어둡다.">
+          <figcaption class="narration">5월은 길었다. 화면은 자주 파랬고, 사무실은 조용했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>무섭지 않아요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>무서워요. 무서운 날이, 제일 싸요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="6월의 객장. 벽 전광판 가득 글자 없이 붉은 계단식 상승 그래프와 위쪽 화살표. 사람들이 다시 의자에 앉아 전광판을 올려다보고, 창밖은 밝다. 따뜻한 붉은 빛이 객장을 덮는다.">
+          <figcaption class="narration"><b>6월.</b><br>시장은 아무 일도 없었다는 듯, 돌아왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">전광판 딩동</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">봐, 다시 올라가잖아. 그때 안 팔았으면…</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 책상. 잔고 출력물을 든 두 손 클로즈업. 종이에는 흐릿한 빈 줄과 붉은 인주 자국만, 숫자와 글자 없음. 배경에 흐릿하게 붉은 막대가 솟은 모니터. 도훈의 무표정한 눈과 입꼬리의 아주 작은 올라감.">
+          <figcaption class="narration">내 계좌는 4억 5,000만 원이 됐다.<br>한 달 반 만에, 18퍼센트.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">…생각보다 빨리 왔네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈이 책상에서 낡은 수화기를 귀에 대고 있다. 창가 스탠드의 따뜻한 빛, 얼굴이 조금 풀려 있다. 반대편 사람은 보이지 않고, 책상 위에는 식은 커피와 서류만.">
+          <figcaption class="narration">전화를 건 사람은, 작년에 사표를 받아 준 지점장이었다.</figcaption>
+          <span class="sfx" aria-hidden="true">수화기 너머 웃음</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">내 돈도 불었어. 이번엔 아무것도 안 물을게. 그냥, 고맙다고만 할게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아가 커피 두 잔을 들고 문가에 서서 옅게 웃는다. 처음 보는 웃음. 도훈이 의자를 돌려 그녀를 본다. 늦은 오후 사무실, 금빛.">
+          <figcaption class="narration">그리고 5월의 마지막 날, 사람이 왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">커피 잔 내려놓는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>다음엔, 뭐 사요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>다음은… 누가 오겠죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 문가. 흰 장갑을 낀 검은 정장의 젊은 운전기사가 두꺼운 크림색 카드를 두 손으로 내밀고, 도훈이 그것을 받는다. 카드에는 인쇄나 글자 없이 눌린 빈 면뿐. 복도 형광등과 사무실 창빛이 섞인다.">
+          <figcaption class="narration">카드에는, 이름 석 자만 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">회장님이 뵙고 싶다 하십니다. 태강저축은행 라운지입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="태강저축은행 VIP 라운지. 짙은 목재 벽과 두꺼운 커튼, 낮은 탁자 위 다기와 찻잔. 큰 가죽 의자에 앉은 서태강 — 은발을 뒤로 넘기고 두꺼운 검은 뿔테, 볼살이 턱을 덮음, 짙은 회색 만다린 칼라 상의, 옥반지 낀 손에 반쯤 편 부채. 문가에 선 도훈의 뒷모습. 따뜻하고 무거운 호박색 조명.">
+          <figcaption class="narration">태강저축은행 12층. 회장실 옆, 아무 이름도 없는 라운지.</figcaption>
+          <span class="sfx" aria-hidden="true">부채 펴는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">앉게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep13-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="서태강의 미디엄 클로즈업. 은발 올백, 두꺼운 검은 뿔테 안경 너머로 눈만 보이는 차가운 반쯤의 미소, 옥반지 낀 손이 반쯤 편 부채를 쥐고 있다. 앞쪽 아래에 도훈의 어깨가 흐릿하게 걸린다. 뒤로 짙은 목재와 커튼, 낮은 호박색 조명.">
+          <figcaption class="narration">이 사람은, 내가 뭘 샀는지 알고 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">젊은데, 남이 안 사는 걸 사더군요.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">13화 끝 · 20컷</span>
+      
+      <p class="end-line">이 사람은, 내가 뭘 샀는지 알고 있었다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep12">‹ 12화 다시 보기</a>
+        <span class="is-off">현재 화 · 13화</span>
+        <a href="#ep14">14화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep14" aria-label="14화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep14-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">14화 · 20컷</span>
+            <h3>회장의 식탁</h3>
+            <p>차, 화, 정</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep14">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        14화 바로 읽기
+      </a>
+      <p class="cta-sub">13화 끝 · 다음 14화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 14화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-14" hidden>
+    <div class="reader" id="reader-14">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="태강저축은행 12층 VIP 라운지. 가죽 의자에 앉은 서태강이 편 부채를 든 채 문가를 향해 손을 펴 보인다. 문가에 선 도훈의 옷섶과 옆얼굴, 그 뒤로 밤의 여의도 창. 낮은 탁자 위 다기와 서류. 짙은 목재 벽, 두꺼운 커튼, 호박색 로우키 조명.">
+          <figcaption class="narration">라운지에서, 회장이 먼저 말을 꺼냈다.<br>부채가, 문 쪽을 가리켰다.</figcaption>
+          <span class="sfx" aria-hidden="true">부채 펴는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기선 밥을 먹지. 위층에, 내 식탁이 있네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="15층 이름 없는 한식당의 방. 빈자리 쪽에서 본 긴 상 — 흰 사기 그릇 수십 개, 김이 오르는 국, 가지 하나 꽂힌 병. 상석에 앉아 부채를 든 서태강이 카메라 쪽을 본다. 뒤로 무늬 없는 명주 병풍과 키 큰 창, 금빛 늦은 오후.">
+          <figcaption class="narration"><b>태강빌딩 15층.</b><br>간판도, 예약 명단도 없는 방이었다.</figcaption>
+          <span class="sfx" aria-hidden="true">방문 닫히는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기 음식은, 다 내 밭에서 나오지. 앉게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="상을 사이에 두고 마주 앉은 두 사람의 미디엄 투샷. 김이 오르는 국, 놋수저를 든 서태강의 두꺼운 손, 그를 보는 도훈. 창으로 들어오는 금빛이 두 사람의 어깨에 걸린다.">
+          <figcaption class="narration">국이 식기 전에, 본론이 나왔다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">자네가 청람리서치를 만들었다지. 이십칠에, 사무실 하나로.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="어두운 상 위, 서태강의 옥반지 낀 두꺼운 손이 크림색 봉투에서 두툼한 제안서를 꺼내 카메라 쪽으로 민다. 표지에는 인쇄나 글자 없이 흐릿한 빈 줄과 붉은 원형 도장 자국만. 옆에 놋수저와 작은 사기 종지.">
+          <figcaption class="narration">봉투에서, 두툼한 제안서가 나왔다.<br>표지에는, 이름 석 자도 없었다.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 미끄러지는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">태강저축은행 후순위채. 백억.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="서태강의 미디엄 클로즈업. 은발 올백, 두꺼운 검은 뿔테 너머로 금빛이 반사되고, 반쯤 편 부채를 상 위에 내려놓은 손. 짙은 회색 만다린 칼라. 배경은 흐릿한 병풍과 창빛.">
+          <figcaption class="narration">오 년 만기, 연 아홉 프로. 시중 금리의 두 배였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">오 년 만기, 연 아홉 프로. 대신 청람 지분 이십 프로를 받겠네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 미디엄 클로즈업. 놋수저를 상 위에 내려놓은 손, 무표정하게 회장을 보는 얼굴, 짙은 회색 정장과 흰 셔츠, 왼쪽 손목의 은색 시계. 한쪽 얼굴에 금빛, 반대쪽에 짙은 그늘.">
+          <figcaption class="narration">그가 말하는 동안, 나는 제안서를 읽었다.<br>그리고, 제안서가 나를 보고 있는 걸 알았다.</figcaption>
+          <span class="sfx" aria-hidden="true">수저 내려놓는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 어깨 너머로 본 서태강. 상 위로 조금 기울인 상체, 검은 뿔테 너머의 웃지 않는 눈, 옥반지 낀 손 아래 놓인 부채. 앞쪽 아래에 도훈의 검은 머리와 어깨가 흐릿하게 걸린다. 김이 오르는 그릇들, 금빛 늦빛.">
+          <figcaption class="narration">그는 내가 무엇을 보는지가 아니라,<br>내가 무엇을 볼 수 있는지를 사려 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">남이 안 보는 걸 보는 눈. 그 눈을 사겠네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="서태강 쪽에서 본 미디엄 샷. 도훈이 제안서를 돌려 세우고 검지로 표의 한 줄을 짚는다. 손은 작게, 다섯 손가락이 자연스럽게. 상 위의 그릇들과 빈 종이 뭉치, 도훈의 낮은 눈썹.">
+          <figcaption class="narration">나는 제안서를 돌려 세우고,<br>표의 한 줄을 짚었다.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 펴는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">회장님. 여기, 한 줄만 보시죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="제안서 표의 클로즈업. 도훈의 검지가 빈 줄로 된 표의 한 칸을 짚고 있다. 종이에는 글자·숫자 없이 흐릿한 가로줄, 작은 사각 칸, 붉은 원형 도장 자국만. 배경에 흐릿한 찻잔.">
+          <figcaption class="narration">후순위채. 예금자보호 한도, 오천만 원.<br>그 표에는, 그 한도가 없었다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 미디엄 샷. 상에 손을 얹고 회장을 정면으로 본다. 차분한 눈, 얇은 입술, 짙은 회색 정장. 창밖 금빛이 등 뒤에서 역광으로 들어와 어깨 선을 밝힌다.">
+        </div>
+        <div class="say">
+          <p class="bubble left">이건 예금이 아닙니다. 예금자보호 한도 오천만 원에도, 못 들어갑니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 타이트 클로즈업. 눈을 피하지 않고 회장을 보는 정면, 두꺼운 일자 눈썹, 옅은 수염 자국, 금빛 윤곽광. 아래쪽에 흰 셔츠 깃과 짙은 정장 어깨.">
+          <figcaption class="narration">은행이 좋을 때는 이자가 오고,<br>은행이 기울면, 갚는 순서에서 맨 뒤였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">그리고 은행이 부실해지면, 이 돈은 맨 뒤에서 갚습니다.</p>
+          <p class="bubble left">결국 그 빚은, 회장님 고객들 예금으로 메워집니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="서태강의 클로즈업. 반쯤 편 부채가 손에서 멈춰 있고, 안경 너머 눈만 보이는 얼굴에서 미소가 얇게 말라붙는다. 볼살과 턱, 짙은 회색 만다린 칼라, 배경의 호박색 그늘.">
+          <figcaption class="narration">회장의 부채가, 반쯤에서 멈췄다.<br>이 방에서, 처음으로.</figcaption>
+          <span class="sfx" aria-hidden="true">부채 멈추는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">…그래서.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 타이트 클로즈업, 사이다 대사. 눈은 낮고 목소리는 조용한 얼굴, 금빛이 한쪽 뺨에만. 배경은 흐릿한 상과 병풍.">
+          <figcaption class="narration">목소리를 높이지 않았다. 대신, 끝까지 말했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">회장님 돈은 안 받습니다.<br>대신, 회장님 고객 돈은 지켜드리죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="상 위의 정물 클로즈업. 놋수저가 받침 위에 나란히 놓이고, 반쯤 남은 국그릇에서 김이 오르고, 사기 찻잔과 빈 종이 뭉치. 사람은 없고, 화면 가장자리에 두 사람의 옷자락 그림자만.">
+          <figcaption class="narration">방 안에서, 수저 소리도 멈췄다.<br>식탁 위의 김이, 천천히 식어 갔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">정적</span>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="서태강이 처음으로 소리 내어 웃는다. 고개를 조금 젖힌 채 눈은 웃지 않는 얼굴, 두꺼운 검은 뿔테, 은발, 옥반지 낀 손에 부채. 상 위 그릇들, 호박색 조명.">
+          <figcaption class="narration">그가, 처음으로 소리 내어 웃었다.<br>웃는데, 눈은 웃지 않았다.</figcaption>
+          <span class="sfx" aria-hidden="true">낮은 웃음</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">돈은 사람을 안 죽여. 사람이 사람을 죽이지.<br>자네 말도, 그렇게 들리는데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="한식당 방의 넓은 샷. 도훈이 한지 미닫이문을 열고 나가는 뒷모습, 바닥에 길게 늘어진 그림자. 뒤쪽 상석에는 서태강이 앉아 부채를 든 채 작게 보인다. 금빛 창빛과 어두운 복도.">
+          <figcaption class="narration">문을 나서는데, 등 뒤에서 목소리가 따라왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">미닫이문 닫히는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">다음에, 또 부르지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="청람리서치 사무실, 늦은 오후. 서아가 서류 뭉치를 안은 채 문가에 서서 걱정스러운 얼굴로 도훈을 본다. 은테 안경, 회색 조끼, 단발. 도훈은 책상에 앉아 그녀를 올려다본다. 창으로 금빛.">
+          <figcaption class="narration">사무실에 돌아오니, 서아가 문가에 서 있었다.<br>안경을 올리는 손이, 조금 떨렸다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">백억을, 왜 안 받았어요. 그 돈이면 사무실도 옮기고도 남아요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 미디엄 샷, 책상 앞. 서아의 어깨가 앞쪽에 흐릿하게 걸린다. 도훈은 의자에 앉아 차분히 그녀를 본다. 책상 위 서류와 식은 커피, 창밖 금빛 저녁.">
+          <figcaption class="narration">이번엔, 숫자 대신 날짜를 말해야 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>그 은행은, 내년 겨울에 문을 닫습니다.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…그걸, 어떻게 알아요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>그때 예금자들이 뭐라고 할지, 저는 알아요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="해질 무렵 여의도 골목. 길가에 세워진 검은 세단, 번호판은 글자 없이 빈 금속판. 반쯤 내려간 뒷창 너머로 서태강이 앉아 있다. 인도로 멀어지는 도훈의 뒷모습이 작게. 금빛과 회색이 섞인 저녁 공기, 젖은 듯한 아스팔트.">
+          <figcaption class="narration">그날 저녁, 태강빌딩 앞.<br>검은 차가, 나를 지나쳐 갔다.</figcaption>
+          <span class="sfx" aria-hidden="true">차창 내려가는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep14-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="검은 세단 뒷좌석의 서태강 클로즈업. 반쯤 내린 창으로 금빛 저녁빛이 은발과 안경에 걸린다. 차가운 눈, 아주 얇은 반쯤의 미소, 옥반지 낀 손이 무릎 위 부채를 쥔다. 배경은 흐릿한 거리.">
+          <figcaption class="narration">그는 나를 보지 않고, 앞을 봤다.<br>차창이, 다시 올라갔다.</figcaption>
+          <span class="sfx" aria-hidden="true">차창 올라가는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">2009년 3월 9일.<br>네가 뭘 했는지, 나도 안다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">14화 끝 · 20컷</span>
+      
+      <p class="end-line">그는 나를 보지 않고, 앞을 봤다.<br>2009년 3월 9일. 네가 뭘 했는지, 나도 안다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep13">‹ 13화 다시 보기</a>
+        <span class="is-off">현재 화 · 14화</span>
+        <a href="#ep15">15화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep15" aria-label="15화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep15-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">15화 · 20컷</span>
+            <h3>차화정</h3>
+            <p>이제, 회사 대 회사로 하자</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep15">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        15화 바로 읽기
+      </a>
+      <p class="cta-sub">14화 끝 · 다음 15화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 15화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-15" hidden>
+    <div class="reader" id="reader-15">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2010년 9월 새벽, 여의도 뒷골목 2층 청람리서치 사무실. 창가에 서서 지붕 너머 일출을 보는 도훈의 3/4 뒷모습. 짙은 회색 정장, 한 손은 바지 주머니에. 주황·금빛 아침 빛이 낡은 바닥에 길게 들어오고, 마주 놓인 철제 책상 두 개와 출력물 더미, 베이지 프린터, 서류가 꽂힌 낮은 서가, 종이 상자. 천장등은 꺼져 있다.">
+          <figcaption class="narration"><b>2010년 9월.</b><br>회장의 마지막 말은, 두 달째 귀에 남아 있었다.<br>그리고 시장이, 소리 없이 방향을 바꿨다.</figcaption>
+          <span class="sfx" aria-hidden="true">창밖 새소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 9월 말 증권사 객장 전경. 벽 전광판 가득 글자 없이 위까지 올라간 붉은 계단식 상승 그래프와 붉은 위쪽 화살표. 회색 의자에 앉거나 선 중년·노년 투자자들이 올려다보고, 한 사람이 전광판 위쪽을 가리킨다. 등 뒤 높은 창으로 금빛 아침 햇빛이 역광으로 쏟아져 사람들의 어깨를 태운다. 붉은 빛과 금빛이 섞인 탁한 공기.">
+          <figcaption class="narration"><b>9월 27일.</b><br>코스피 1,900. 5월의 공포는, 없었던 일이 됐다.</figcaption>
+          <span class="sfx" aria-hidden="true">전광판 딩동</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">작년 이맘때는 1,500이었어. 1,900이라니.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 안 화이트보드 앞 투샷. 도훈이 검은 마커를 든 채 보드에 나란히 그린 세 개의 거친 사각형과 세 개의 위쪽 화살표를 막 마쳤다. 글자와 숫자는 전혀 없다. 옆에 선 윤서아가 서류를 옆구리에 끼고 반쯤 보드를 향해 서 있고, 은테 안경이 아침 빛을 받는다. 뒤로 큰 창의 금빛 아침, 공중에 뜬 종이 먼지.">
+          <figcaption class="narration">그날 아침, 나는 보드에 세 칸을 그렸다.</figcaption>
+          <span class="sfx" aria-hidden="true">마커 끼익</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">차, 화, 정.</p>
+          <p class="bubble left">자동차, 화학, 정유. 셋이 같이 갑니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 타이트 클로즈업. 턱선 단발과 일자 앞머리, 얇은 은테 안경, 왼쪽 눈 밑의 작은 점, 옅은 장밋빛 립. 렌즈 너머 눈이 커지고 입술이 반쯤 벌어진 채, 가슴 앞에 든 서류 위에서 손이 멈춰 있다. 옆에서 드는 금빛 창빛이 볼과 머리카락 가장자리를 태운다. 뒤로 흐릿한 화이트보드와 창.">
+          <figcaption class="narration">서아가, 서류를 놓았다.</figcaption>
+          <span class="sfx" aria-hidden="true">서류 떨어지는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">…차화정이요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="2009년 4월 30일 해질녘, 여의도 옥상 회상 장면. 낮은 콘크리트 난간, 녹슨 물탱크와 안테나. 도시가 짙은 주황과 금빛으로 물들어 있고, 윤서아가 두 팔꿈치를 난간에 얹은 채 도훈을 보고, 도훈은 옆에 서서 두 손을 주머니에 넣고 있다. 갈라진 콘크리트 바닥 위로 두 사람의 긴 그림자가 카메라 쪽으로 늘어진다. 부드러운 안개 같은 회상 톤.">
+          <figcaption class="narration"><b>작년 봄. 2009년 4월 30일.</b><br>여의도 옥상. 해가 지기 전이었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">다음 리포트는 뭐예요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="같은 회상 장면의 도훈 옆얼굴 클로즈업. 낮게 진 주황 햇빛이 이마와 콧날, 턱선을 옆에서 태운다. 짧은 옆가르마 흑발, 두꺼운 일자 눈썹, 좁고 날카로운 외눈꺼풀 눈, 얇은 입술이 반쯤 열려 있다. 옷깃과 어깨는 그늘. 뒤로 흐릿한 주황 도시와 난간. 얕은 심도, 따뜻한 금빛 하이라이트.">
+          <span class="sfx" aria-hidden="true">바람 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">차화정이요.</p>
+          <p class="bubble left">…2년 뒤에 유행할 단어예요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 10월 사무실, 책상 건너의 투샷. 윤서아가 두 손바닥을 책상 끝에 붙이고 몸을 숙여 앉은 도훈을 내려다본다. 도훈은 의자에서 고개를 들어 그녀를 올려다보며 무표정하다. 둘 사이에 흩어진 출력물과 마커. 그녀 뒤 큰 창으로 낮게 드는 금빛 오후 빛이 쏟아지고, 그녀의 긴 그림자가 서류 위에 드리운다.">
+          <figcaption class="narration">그로부터 1년 다섯 달. 그 단어가, 내 리포트보다 먼저 시장에 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>2년이라면서요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>일찍 왔네요. 여섯 달쯤.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 청람리서치 사무실. 스탠드 하나만 켜져 있다. 도훈은 왼쪽 철제 책상에서 표·화살표·동그라미만 그려진 노트에 펜을 대고, 윤서아는 맞은편 책상에서 두툼한 출력물 뭉치를 펜으로 표시하며 몸을 숙이고 있다. 두 사람 사이로 따뜻한 등빛이 모이고, 옆 탁자의 베이지 프린터, 바닥에 쌓인 제본 파일, 창밖은 검은 여의도 야경과 몇 개의 불빛.">
+          <figcaption class="narration"><b>10월 첫째 주.</b><br>청람리서치 3호 리포트. 제목은 세 글자.</figcaption>
+          <span class="sfx" aria-hidden="true">프린터 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>이 단어를 처음 쓰는 건, 우리예요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>처음이어야, 값이 붙습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위를 바로 위에서 내려다본 클로즈업. 갓 제본한 두툼한 리포트가 놓여 있고, 크림색 표지에는 붉은 계단 모양 막대 세 개와 위쪽 화살표 세 개만. 글자·숫자·제목·로고는 전혀 없다. 비스듬히 놓인 얇은 펜, 종이컵, 화면 위쪽 가장자리에 스탠드의 놋쇠 부분. 따뜻한 등빛이 종이 결을 비스듬히 훑고 미세한 먼지가 떠 있다. 사람의 손은 없다.">
+          <figcaption class="narration">표지에는 붉은 화살표 세 개만 넣었다.<br>제목은, 말로만 했다.</figcaption>
+          <span class="sfx" aria-hidden="true">제본기 도는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="아침 사무실, 프린터 옆 탁자. 갓 찍힌 리포트 세 무더기가 높이 쌓여 있고, 그 옆에 아무것도 쓰이지 않은 흰 봉투들이 부채처럼 펼쳐져 있다. 윤서아가 맨 위 무더기에 손을 얹고 도훈을 보며, 도훈은 책상에 기대어 팔짱을 끼고 있다. 등 뒤 큰 창으로 금빛 아침 빛, 공중에 종이 먼지.">
+          <figcaption class="narration">이번엔 스무 부가 아니었다. 300부를 찍었다.</figcaption>
+          <span class="sfx" aria-hidden="true">봉투 스치는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>300부나요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>이번엔, 읽을 사람이 300명입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 10월 대형 증권사 리서치센터의 열린 사무실. 긴 책상 줄과 낡은 CRT 모니터, 회색 파티션. 애널리스트 네 명이 한 책상에 모여 있고, 한 사람이 크림색 표지의 얇은 리포트를 가까이 들고 읽는다. 다른 한 사람이 어깨 너머로 들여다보고, 또 한 사람이 수화기를 귀에 대고 있다. 천장 형광등과 창 끝의 금빛 아침이 섞이고, 책상 위 서류와 종이컵.">
+          <figcaption class="narration"><b>사흘 뒤.</b><br>전화가 오기 시작했다. 이번엔, 먼저 걸려 왔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">전화벨</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">청람? 그 세 글자, 우리가 먼저 쓴 줄 알았는데.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="유리벽 회의실. 40대 팀장이 긴 테이블 머리에 서서 크림색 표지 리포트를 한 손으로 들어 흔들며 말한다. 테이블에 앉은 애널리스트 여섯 명이 각자 앞의 같은 리포트를 내려다보고, 한 명은 인상을 쓴다. 표지에는 흐릿한 추상 표시만. 유리벽 너머 사무실이 흐릿하고, 금빛 오후 빛이 테이블을 가로지른다.">
+          <figcaption class="narration">인용은, 대형사에서 먼저 시작했다.</figcaption>
+          <span class="sfx" aria-hidden="true">서류 넘기는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">리서치팀장</span>우리 리포트에 인용해. 출처는 청람으로.</p>
+          <p class="bubble right"><span class="who">애널리스트</span>…출처를, 우리가 밝힙니까?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 10월 객장 전경, 낮은 앵글. 위쪽 벽 전광판 가득 글자 없이 붉은 계단식 상승 그래프와 붉은 위쪽 화살표. 중년·노년 투자자들이 무리를 지어 서서 올려다보고, 여럿이 손가락질하며, 챙모자를 쓴 노인이 옆 사람을 팔꿈치로 툭 치며 크게 웃는다. 뒤쪽 높은 창으로 짙은 금빛 늦은 오후 햇빛이 역광으로 쏟아지고, 얼굴에 붉은 전광판 빛.">
+          <figcaption class="narration"><b>10월.</b><br>자동차와 화학과 정유가, 지수를 끌었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성거림</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">차화정이라더니, 진짜 셋이 다 가네.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 큰 창가. 윤서아가 두 팔로 두툼한 시장 요약 출력물을 안은 채 카메라 쪽으로 반쯤 돌아서 있고, 얼굴에는 처음 보는 작고 열린 미소가 있다. 얇은 은테 안경이 금빛을 받아 밝다. 뒤쪽 책상에 앉은 도훈이 서류가 아니라 그녀를 보고 있다. 창으로 강한 금빛 역광, 공중에 종이 섬유와 먼지가 떠 있다.">
+          <figcaption class="narration">그 세 글자를 인용한 리포트가, 예순 개를 넘었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>세 업종이, 지수를 다 끌었어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>이제 이 단어는, 우리 것이 아닙니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="해질 무렵 책상의 도훈 옆얼굴 클로즈업. 아래에서 올라오는 모니터 빛을 받는다. 화면에는 흐릿한 붉은 상승 막대들과 가로선 하나뿐, 숫자와 글자 없음. 좁은 눈은 담담하게 화면을 향하고 얇은 입술은 닫혀 있으며 입꼬리 한쪽만 아주 조금 올라가 있다. 프레임 아래에서 실버 손목시계가 따뜻한 빛을 받는다. 한쪽 뺨에 금빛 창빛, 다른 쪽에 차가운 모니터 빛.">
+          <figcaption class="narration">6월의 4억 5,000만 원이, 5억 2,000만 원이 됐다.</figcaption>
+          <span class="sfx" aria-hidden="true">마우스 딸깍</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">세 글자로, 7,000만.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 10월 태강증권 세일즈본부 회의실. 긴 테이블 머리에 선 박진우 — 젤로 넘긴 검은 머리, 강한 턱선, 얇고 치켜 올라간 눈썹, 광택 나는 타이트한 네이비 정장과 넓은 무늬 넥타이, 오른손 새끼의 금반지, 번쩍이는 금시계 — 가 빈 줄과 붉은 도장 자국만 있는 실적 출력물을 들고 턱을 올린 채 서 있다. 테이블 양옆에 앉은 검은 정장 임원 여섯 명이 그를 올려다보고, 가까운 쪽 끝에 무테 안경의 오현철이 팔짱을 끼고 얇고 차가운 미소를 짓고 있다. 차가운 형광등과 회색 창빛.">
+          <figcaption class="narration"><b>같은 시각. 태강증권 세일즈본부.</b><br>3팀 실적이, 1위가 됐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">임원</span>이 실적, 어떻게 만든 겁니까?</p>
+          <p class="bubble right"><span class="who">박진우</span>남의 리포트를, 남보다 크게 읽었습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 10월 말, 태강금융 본사 높은 층의 새 모퉁이 집무실 전경. 천장까지 이어진 창으로 여의도 스카이라인과 강줄기가 짙은 금빛 노을에 잠겨 있다. 박진우가 날렵하게 짜인 검은 정장 차림으로 두 손을 주머니에 넣은 3/4 뒷모습으로 창가에 서 있고, 유리에 옅게 비친다. 유리 책상 위 가죽 문서함과 펜꽂이, 무거운 크리스털 문진. 벽은 비어 있다.">
+          <figcaption class="narration"><b>10월 29일.</b><br>박진우가 태강금융 세일즈팀장이 됐다.</figcaption>
+          <span class="sfx" aria-hidden="true">문 닫히는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="박진우의 미디엄 클로즈업. 젤로 넘긴 검은 머리, 강한 턱선, 얇고 치켜 올라간 눈썹, 두꺼운 금시계와 새끼손가락 금반지, 광택 있는 검은 정장에 흰 셔츠와 짙은 실크 넥타이. 창에서 반쯤 돌아선 채 눈은 웃지 않는 여유롭고 서늘한 미소를 짓고, 두 손은 느슨하게 맞잡고 있다. 뒤로 금빛 노을 스카이라인이 흐릿하고, 턱선을 따라 따뜻한 테두리 빛.">
+          <figcaption class="narration">그는, 예의 바르게 웃었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">이제, 회사 대 회사로 하자.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="저녁의 청람리서치 사무실 투샷. 윤서아가 도훈의 책상 옆에 서서 두 손가락으로 두툼한 크림색 명함을 내밀고, 명함 앞면은 인쇄나 글자 없이 깊게 눌린 빈 면이다. 도훈이 의자에서 올려다보며 다른 손으로 명함 모서리를 받는다. 책상 위 스탠드와 쌓인 리포트, 등 뒤 큰 창은 짙은 남색 어스름. 따뜻한 등빛과 차가운 남색이 섞인다.">
+          <figcaption class="narration">퇴근 무렵, 서아가 카드를 내밀었다.</figcaption>
+          <span class="sfx" aria-hidden="true">카드 내려놓는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">태강금융 세일즈팀장, 박진우 씨래요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep15-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="2010년 10월 해질녘, 사무실 큰 창가에 선 도훈의 3/4 옆모습 미디엄 클로즈업. 크림색 명함을 손에 느슨하게 쥔 채 늘어뜨리고 있다. 얼굴은 담담하고 읽히지 않으며, 여의도 지붕 위로 지는 마지막 주황·금빛이 옆에서 턱선과 광대를 태운다. 등 뒤 어두운 사무실, 멀리 스탠드 하나가 켜져 있고 바닥에 긴 그림자.">
+          <figcaption class="narration">1회차의 나는, 이 사람에게 회사째로 밟혔다.<br>이번엔, 순서가 다르다.</figcaption>
+          <span class="sfx" aria-hidden="true">바람 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">그래. 회사 대 회사로, 하죠.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">15화 끝 · 20컷</span>
+      
+      <p class="end-line">1회차의 나는, 이 사람에게 회사째로 밟혔다.<br>이번엔, 순서가 다르다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep14">‹ 14화 다시 보기</a>
+        <span class="is-off">현재 화 · 15화</span>
+        <a href="#ep16">16화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep16" aria-label="16화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep16-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">16화 · 20컷</span>
+            <h3>2,009</h3>
+            <p>한 곳이 아닐 겁니다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep16">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        16화 바로 읽기
+      </a>
+      <p class="cta-sub">15화 끝 · 다음 16화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 16화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-16" hidden>
+    <div class="reader" id="reader-16">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2010년 12월 14일 새벽, 눈이 쌓인 여의도 뒷골목. 짙은 회색 울 코트에 목도리를 두른 도훈이 두 손을 주머니에 넣은 채 건물 쪽으로 걸어가는 뒷모습. 낮은 사무실 건물들, 눈을 머금은 골목, 발자국. 푸른 회색 새벽과 지평선의 얇은 금빛. 간판은 글자 없이 빈 면.">
+          <figcaption class="narration"><b>2010년 12월 14일.</b><br>새벽에 눈이 왔다.<br>여의도가, 처음으로 조용해 보였다.</figcaption>
+          <span class="sfx" aria-hidden="true">눈 밟는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="이른 아침 청람리서치 사무실. 문가 옷걸이에 코트를 거는 도훈, 아직 코트와 목도리를 벗지 않은 윤서아가 베이지 프린터 옆에 서 있다. 창턱에 눈이 쌓여 있고, 차가운 푸른 아침 빛과 약한 스탠드 불빛이 섞인다. 입김이 보인다.">
+          <figcaption class="narration">사무실에 들어서니, 서아가 먼저 와 있었다.</figcaption>
+          <span class="sfx" aria-hidden="true">코트 벗는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>오늘, 전부 팝니다.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…2,000에서요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="겨울 아침 증권사 객장 전경. 회색 의자에 겨울 코트와 목도리, 모자를 쓴 중년·노년 투자자들이 하나둘 앉고, 벽 전광판에는 글자 없이 위쪽 끝까지 올라간 붉은 계단식 그래프와 붉은 화살표만. 높은 창으로 차가운 겨울 빛이 들어오고 종이컵의 김이 오른다. 탁한 공기, 사람들의 입김.">
+          <figcaption class="narration">9시. 장이 열리자, 숫자가 아니라 사람이 먼저 올라갔다.</figcaption>
+          <span class="sfx" aria-hidden="true">객장 웅성거림</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">간다! 간다!</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="돌파의 순간, 낮은 앵글의 와이드. 객장 사람 수십 명이 일제히 일어나 박수치고, 한 남자가 두 주먹을 치켜들고, 종이들이 공중에 흩날린다. 벽 전광판은 위쪽 모서리까지 붉은 계단 그래프와 붉은 화살표로 가득하다. 강한 역광과 붉은 빛, 금빛 먼지.">
+          <figcaption class="narration"><b>2,009.05.</b><br>2009년 3월, 1,000도 무너지던 시장이었다.</figcaption>
+          <span class="sfx" aria-hidden="true">박수와 함성</span>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="객장의 노년 남성 클로즈업. 낡은 모자와 두꺼운 겨울 코트, 주름진 얼굴, 눈가에 눈물이 맺혀 반짝이고 입이 반쯤 벌어져 있다. 반쯤 든 손이 떨린다. 붉은 전광판 빛이 얼굴을 비추고, 뒤로 흐릿한 사람들.">
+          <figcaption class="narration">누군가의 아버지가, 울었다.</figcaption>
+          <span class="sfx" aria-hidden="true">박수 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">됐다… 됐어…</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실의 도훈 미디엄. 책상 앞에 서서 수화기를 귀에 대고 담담하게 말한다. 등 뒤 모니터에는 흐릿한 붉은 상승 막대와 가로선 하나뿐, 숫자 없음. 창의 금빛 겨울 아침 빛. 프레임 가장자리에 흐릿한 윤서아의 어깨.">
+          <figcaption class="narration">나는 그 자리에서, 전화를 들었다.</figcaption>
+          <span class="sfx" aria-hidden="true">수화기 잡는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">네. 전량 매도입니다. 지금 가격에, 전부.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 건너의 투샷. 윤서아가 책상 가까운 쪽에서 두 팔뚝을 책상에 붙이고 손은 책상 아래로 감춘 채 몸을 숙여 앉은 도훈을 내려다본다. 도훈은 의자에 앉아 얼굴을 들어 그녀를 올려다보며 담담하다. 둘 사이에 흩어진 출력물, 그녀 뒤 큰 창으로 눈 빛과 낮은 금빛 아침이 쏟아지고, 그녀의 긴 그림자가 서류 위에 드리운다.">
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>2,000을 뚫었는데요. 3,000까지 간다는데요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>그래서, 팝니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 클로즈업. 의자 등받이에 몸을 기대고 잠시 눈을 감은 채 길게 숨을 내쉰다. 아래에서 올라오는 모니터의 흐릿한 붉은 빛, 옆에서 드는 차가운 푸른 창빛. 어깨 아래 실버 손목시계는 숫자와 눈금 없는 민짜 어두운 판.">
+          <figcaption class="narration"><b>오전 10시 41분.</b><br>1년 아홉 달의 계산이, 한 통의 전화로 끝났다.</figcaption>
+          <span class="sfx" aria-hidden="true">수화기 내려놓는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 3/4 클로즈업. 서아를 똑바로 보며 낮고 또렷하게 말한다. 좁고 날카로운 눈, 두꺼운 일자 눈썹, 얇은 입술. 한쪽 뺨에 차가운 창빛, 다른 쪽에 따뜻한 등빛. 뒤로 흐릿한 눈 내리는 창.">
+        </div>
+        <div class="say">
+          <p class="bubble left">2,000은 숫자가 아니라, 사람의 심리예요.</p>
+          <p class="bubble left">심리가 이겼을 때 팔아야 합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 미디엄 클로즈업. 책상 앞에서 두 손으로 출력물을 낮게 든 채 그 위에서 눈을 들어, 입꼬리 한쪽에만 아주 작은 미소를 띠고 있다. 좁고 날카롭고 무거운 눈꺼풀의 눈은 여전히 무섭다. 흰 셔츠는 깃까지 단정히 채웠고 회색 조끼, 턱선 단발과 일자 앞머리, 왼쪽 눈 밑의 작은 점. 뒤로 서가와 글자 없는 도표가 붙은 벽, 창의 금빛 겨울 아침 빛.">
+          <figcaption class="narration">서아가, 안경을 올렸다.</figcaption>
+          <span class="sfx" aria-hidden="true">안경 올리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">…그 문장, 내가 쓸게요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="택시 안, 뒷좌석에서 본 구도. 백미러에 비친 중년 택시기사가 신나서 말하고, 대시보드의 작은 화면에는 글자 없이 흐릿한 붉은 막대만. 도훈은 코트를 입은 채 창밖 눈 내리는 거리를 본다. 따뜻한 실내와 푸른 겨울 거리의 대비.">
+          <figcaption class="narration">집에 가는 길, 택시기사가 웃었다.</figcaption>
+          <span class="sfx" aria-hidden="true">라디오 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">택시기사</span>손님, 요즘 주식 하세요? 3,000 간다는데!</p>
+          <p class="bubble left"><span class="who">강도훈</span>…글쎄요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="작은 국밥집 전경. 김 서린 유리창, 포마이카 테이블, 겨울 코트를 입은 중년 손님들이 서로 몸을 기울여 떠들고, 벽 위 CRT 텔레비전에는 글자 없이 흐릿한 붉은 상승 막대만. 한쪽 테이블에 혼자 앉아 국밥 앞에 수저를 든 도훈. 따뜻한 노란 조명과 김이 오르는 공기.">
+          <figcaption class="narration">국밥집에서도, 텔레비전 위에서도, 다들 같은 말을 했다.</figcaption>
+          <span class="sfx" aria-hidden="true">숟가락 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">이번엔 진짜야. 3,000.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위의 정물 인서트. 사람과 손은 프레임에 없다. 짙은 초록색 통장이 비스듬히 놓여 있고 그 위에 만년필이 대각선으로 얹혀 있다. 옆에 흰 봉투와 제본 리포트 더미, 위쪽에 스탠드의 황동 받침이 따뜻하게 빛난다. 통장 표지는 인쇄·글자·숫자·문장 없이 민면. 종이 결 위로 길게 진 그림자.">
+          <figcaption class="narration">3,000만 원으로 시작한 계좌가, <b>5억 5,000만 원</b>이 됐다.</figcaption>
+          <span class="sfx" aria-hidden="true">통장 넘기는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="태강금융 본사 모퉁이 집무실. 박진우가 수화기를 귀에 대고 창가에서 한 손으로 창밖을 가리키며 자신만만하게 웃는다. 젤로 넘긴 검은 머리, 강한 턱선, 날렵한 검은 명품 정장에 흰 셔츠와 짙은 실크 넥타이, 두꺼운 금시계와 새끼손가락 금반지. 등 뒤 벽 모니터에는 글자 없이 흐릿한 붉은 상승 막대. 겨울 저녁의 푸른 빛과 금빛.">
+          <figcaption class="narration"><b>같은 날. 태강금융 세일즈본부.</b><br>박진우는, 팔지 않았다.</figcaption>
+          <span class="sfx" aria-hidden="true">전화 끊는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기서 파는 놈은, 바보입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="저녁의 청람리서치 사무실 전경. 스탠드 하나만 켜져 있고, 윤서아가 상자에 서류를 정리해 넣고, 도훈은 책상 위 제본 리포트를 쌓아 올린다. 창밖은 짙은 남색에 눈이 내리고, 방 안은 절반쯤 비어 있다. 따뜻한 등빛과 차가운 남색.">
+          <figcaption class="narration">12월의 마지막 주.<br>사무실은, 조용했다.</figcaption>
+          <span class="sfx" aria-hidden="true">서류 정리하는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="큰 창가에 나란히 선 두 사람의 뒷모습 미디엄 투샷. 도훈과 윤서아가 유리 앞에 서서 눈 내리는 여의도 지붕과 강줄기를 본다. 방 안은 어둡고 멀리 스탠드 하나만 켜져 있다. 유리에 두 사람의 희미한 반영. 창밖 푸른 눈빛.">
+          <span class="sfx" aria-hidden="true">눈 내리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">도훈 씨. 내년엔, 뭐 하세요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="해질 무렵 어두운 사무실, 두 사람의 옆얼굴 투샷. 윤서아가 도훈 쪽으로 완전히 돌아서서 그를 똑바로 본다. 은테 안경 너머 눈은 날카롭고 결연하며 입은 다물어져 있고 턱에 힘이 들어가 있다. 웃지 않는다. 도훈은 그녀를 마주 본다. 창밖 눈빛이 한쪽 뺨을 차갑게 비추고 방 안 등빛이 다른 쪽을 데운다.">
+        </div>
+        <div class="say">
+          <p class="bubble right">펀드, 하자.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="어두운 사무실의 미디엄 와이드. 오른쪽 앞에 앉은 도훈의 3/4 뒷모습 너머로, 책상 건너편에 선 윤서아가 얇은 서류 철을 두 팔로 가슴에 안고 그를 향해 서서 말한다. 흰 셔츠 깃을 채운 회색 조끼 차림의 단정한 자세, 은테 안경 너머 눈은 진지하다. 뒤로 눈 내리는 큰 창과 짐을 싼 종이 상자들, 둘 사이에 따뜻한 스탠드 하나.">
+        </div>
+        <div class="say">
+          <p class="bubble right">내가 사람을 모을게.</p>
+          <p class="bubble right">당신은, 숫자만 보면 돼.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 클로즈업. 그녀를 바라보는 눈이 아주 조금 커지고 입술이 반쯤 열린 채 멈춰 있다. 짧은 옆가르마 흑발, 두꺼운 일자 눈썹, 옅은 눈 밑 그늘. 차가운 푸른 창빛과 따뜻한 등빛이 얼굴을 반으로 나눈다. 뒤로 흐릿한 눈.">
+          <figcaption class="narration">1회차의 나는, 이런 말을 들어본 적이 없었다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep16-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="마지막 와이드. 어두운 사무실 큰 창 앞, 도훈과 윤서아가 서로를 향해 반쯤 돌아서 있다. 창밖 여의도에 눈이 내리고 멀리 도시 불빛, 방 안에는 스탠드 하나와 절반쯤 싼 상자들. 유리에 두 사람의 희미한 반영과 눈송이. 푸른 눈빛과 따뜻한 한 점의 등빛.">
+          <figcaption class="narration">그때는 몰랐다.<br>한 달 뒤, 저축은행이 문을 닫는다는 것을.</figcaption>
+          <span class="sfx" aria-hidden="true">바람 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">…내일부터, 시작하죠.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">16화 끝 · 20컷</span>
+      
+      <p class="end-line">그때는 몰랐다.<br>한 달 뒤, 저축은행이 문을 닫는다는 것을.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep15">‹ 15화 다시 보기</a>
+        <span class="is-off">현재 화 · 16화</span>
+        <a href="#ep17">17화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep17" aria-label="17화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep17-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">17화 · 20컷</span>
+            <h3>예금자보호 한도 5,000만 원</h3>
+            <p>조사는, 천천히 오게 하지</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep17">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        17화 바로 읽기
+      </a>
+      <p class="cta-sub">16화 끝 · 다음 17화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 17화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-17" hidden>
+    <div class="reader" id="reader-17">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2011년 1월 밤, 청람리서치 사무실. 코트를 입은 채 책상 뒤에 선 도훈과 옆에 선 서아가 벽걸이 TV를 본다. 화면에는 글자·숫자 없이 푸른 계단식 하락 막대와 가는 선 하나뿐. 두 사람 얼굴에 차가운 푸른 화면빛, 뒤쪽 책상 스탠드의 따뜻한 호박색, 창밖 도시 불빛과 유리 가장자리의 성에.">
+          <figcaption class="narration"><b>2011년 1월.</b><br>펀드 준비 첫 회의를 잡던 날, 뉴스가 먼저 왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">TV 뉴스 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>저축은행 하나가, 영업정지래요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>한 곳이 아닐 겁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="한겨울 새벽, 서울 동네 상가 거리의 태강저축은행 지점 앞. 간판에는 글자 없이 짙은 막대 두 개만. 유리문 앞 인도에 두꺼운 코트와 모자를 쓴 노인들이 예닐곱 명 줄을 서 있고, 입김이 보인다. 한 여성이 통장을 가슴에 안고 있다. 눈 덮인 인도, 앙상한 가로수, 지평선의 가는 금빛 한 줄.">
+          <figcaption class="narration">태강저축은행도, 그 명단 가까이에 있었다.<br>다음 날 아침, 지점 앞에 사람이 서 있었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">바람</span>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="어르신 여성의 타이트 클로즈업. 일흔다섯쯤, 짧게 파마한 회색 머리, 깊은 주름, 낡은 갈색 울코트와 목도리. 표지가 완전히 빈 크림색 통장을 두 손으로 가슴 앞에 들고 있다. 눈은 내리깔려 있고 마른 입술이 조금 벌어져 있다. 뒤로 흐릿한 다른 사람들의 어두운 코트와 성에 낀 유리문. 차가운 새벽빛, 입김.">
+          <figcaption class="narration">문을 열기 한 시간 전인데,<br>다들 통장을 두 손으로 들고 있었다.</figcaption>
+          <span class="sfx" aria-hidden="true">기침 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="눈 덮인 인도에 접이식 상을 펴는 두 사람의 미디엄 와이드. 도훈이 철제 다리를 펴고, 서아가 종이 뭉치와 스테인리스 보온병을 상 위에 내려놓는다. 두 사람 모두 긴 어두운 코트, 입김. 뒤에서 기다리던 노인들이 바라본다. 뒤쪽에 빈 간판의 지점, 가볍게 흩날리는 눈.">
+          <figcaption class="narration">우리가 가진 건, 접이식 상 하나와 종이 뭉치, 보온병 하나였다.</figcaption>
+          <span class="sfx" aria-hidden="true">철제 다리 펴는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>이렇게 하면… 정말 되는 거예요?</p>
+          <p class="bubble left"><span class="who">강도훈</span>되는 게 아니라, 해야 하는 겁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 접이식 상 위의 전단 클로즈업, 위에서 내려다본 구도. 종이에는 글자·숫자 없이 손으로 그린 동그라미 세 개가 나란히 있고, 이를 잇는 단순한 선과 짧은 화살표만. 사람의 손은 화면에 없다. 옆에 보온병 뚜껑과 파란 볼펜. 상 가장자리에 눈이 쌓여 있다.">
+          <figcaption class="narration">전단에는 글자 대신, 동그라미 세 개를 그렸다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">은행 세 곳입니다. 한 곳에 다 넣지 마세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="상 뒤에 선 도훈의 미디엄. 한 손을 가슴 높이에서 펴 설명하고, 입김에 가려 입가가 흐릿하다. 앞쪽 아래에 노인 두 사람의 어깨와 모자만 초점 밖으로 걸린다. 뒤로 줄 선 사람들과 지점 유리문. 차가운 회색 겨울빛, 낮게 깔린 금빛.">
+          <figcaption class="narration">예금자보호는, 한 사람에 한 은행, 5,000만 원까지.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">넘는 돈은, 나눠서 넣으세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="듣고 있는 노인 세 사람의 미디엄 클로즈업. 챙모자에 패딩 조끼를 입은 남자, 머릿수건을 쓴 여자, 털모자를 쓴 남자. 주름진 얼굴들이 화면 오른쪽 밖의 말하는 사람을 향해 돌아가 있고, 한 명은 눈살을 찌푸리고 다른 한 명은 입술을 다물고 있다. 어깨와 모자에 눈이 앉아 있다.">
+          <figcaption class="narration">질문이, 한 사람씩 늘었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성거림</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">그럼 오천 넘는 돈은, 어디다 넣어?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="눈 덮인 인도 위의 미디엄 투샷. 서아가 긴 코트 차림으로 쪼그려 앉아 어르신 여성과 눈높이를 맞추고, 두 사람 사이로 동그라미 세 개가 그려진 전단을 들어 보인다. 은테 안경에 빛이 걸린다. 어르신은 무릎 위에 빈 통장을 올려 두고 몸을 앞으로 기울인다. 뒤로 줄 선 사람들의 어두운 코트.">
+          <figcaption class="narration">서아가 쪼그려 앉아, 눈높이를 맞췄다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">다른 은행에 나눠 넣으면, 세 곳까지 1억 5,000만 원입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈이 가슴 높이로 두툼한 청약 서류를 펼쳐 든 미디엄 샷. 서류 면에는 글자·숫자 없이 흐릿한 가로줄과 속이 빈 붉은 원형 도장 테두리만. 좁은 눈은 담담하다. 앞쪽 아래에 노인의 챙모자와 어깨가 초점 밖으로 걸린다. 뒤로 지점 유리문과 줄.">
+          <figcaption class="narration">여름에 회장에게 했던 말을,<br>이제는 회장의 고객들에게 하고 있었다.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 펼치는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>이 종이에 사인하신 분, 계세요?</p>
+          <p class="bubble right"><span class="who">노인</span>…이자가 세서, 그랬어.</p>
+          <p class="bubble left"><span class="who">강도훈</span>이건 예금이 아닙니다. 은행이 망하면, 맨 마지막에 갚는 돈이에요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="지점 유리문 앞의 와이드. 중년의 지점장이 직원 둘을 데리고 계단에 서서 한 손을 들어 제지하고, 넥타이가 풀려 있고 얼굴이 붉다. 상 뒤의 도훈은 담담히 서 있고, 서아가 반 걸음 옆에 클립보드를 든 채 선다. 양쪽에서 줄 선 사람들이 지켜본다. 위쪽 빈 간판, 눈과 회색 빛.">
+          <figcaption class="narration">유리문이 열리고, 지점장이 나왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">유리문 열리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">지점장</span>여기서 뭐 하시는 겁니까. 우리 고객 앞에서 장사는.</p>
+          <p class="bubble left"><span class="who">강도훈</span>장사가 아닙니다. 고객 돈을 지키는 겁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="지점장의 미디엄 클로즈업. 핏기가 가신 얼굴, 추운데도 관자놀이에 땀이 한 방울, 입이 반쯤 벌어져 있고 눈동자가 옆으로 흔들린다. 화면 왼쪽 아래에 도훈의 어깨와 어두운 코트 깃이 초점 밖으로 걸린다. 뒤로 성에 낀 유리문과 흐릿한 따뜻한 실내 불빛.">
+          <figcaption class="narration">그 사람은, 한참 동안 아무 말도 못 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">지점장</span>…회장님이 아시면, 가만 안 두십니다.</p>
+          <p class="bubble left"><span class="who">강도훈</span>아실 겁니다. 지점장님도, 이 돈이 어디로 가는지 아시잖아요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="좁은 눈 덮인 골목을 내려다본 하이 앵글 와이드. 사십~오십 명의 긴 줄이 셔터 내린 가게들을 지나 골목 모퉁이를 돌아 이어진다. 대부분 노인, 보온병을 든 사람, 접이식 의자에 앉은 노인, 비닐봉지를 든 여성. 화면 아래쪽에 우리의 작은 접이식 상. 짓밟힌 눈과 진눈깨비, 앙상한 가로수.">
+          <figcaption class="narration">오후가 되자, 줄이 골목을 돌아갔다.</figcaption>
+          <span class="sfx" aria-hidden="true">발 구르는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="상 옆에 선 서아의 미디엄. 긴 어두운 코트와 목도리, 한 팔에 클립보드를 끼고 장갑 낀 손에 연필을 들어 빈 가로줄 위에 작은 표시만 하고 있다. 글자·숫자 없음. 입김이 보이고 추위에 볼이 붉다. 날카로운 눈은 줄을 향해 고정되어 있다. 뒤로 흐릿한 사람들.">
+          <figcaption class="narration">서아가 이름을 하나씩 그었다.<br>장갑을 벗고, 손이 빨개질 때까지.</figcaption>
+          <span class="sfx" aria-hidden="true">연필 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">(작게) …300 넘었어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="눈 덮인 인도 위 미디엄. 어르신 여성이 통장을 든 채 허리와 고개를 깊이 숙여 인사하고, 낡은 갈색 코트와 보라색 목도리. 그 앞에 선 도훈이 고개를 조금 숙여 답하고, 두 손은 옆에 내려져 있다. 화면 아래쪽에 접이식 상과 전단 뭉치. 거리등의 따뜻한 금빛과 차가운 공기.">
+          <figcaption class="narration">한 어르신이, 우리 앞에서 허리를 숙였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">어르신</span>이 돈이, 내 평생이야. 고맙다, 총각.</p>
+          <p class="bubble left"><span class="who">강도훈</span>…다음엔, 은행 말고 저한테 물어보세요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="해질 무렵 텅 빈 거리의 로우 앵글. 인물은 한 명도 없다. 앞쪽에 뚜껑이 열린 빈 스테인리스 보온병이 서 있고, 눈에 젖은 빈 전단들이 흩어져 있으며, 짓밟힌 발자국과 진눈깨비가 가득하다. 왼쪽 벽은 아무것도 기대지 않은 채 비어 있고, 뒤로 불 꺼진 지점과 막 켜진 거리등, 빈 도로가 이어진다. 짙은 남색 황혼과 주황빛.">
+          <figcaption class="narration">해가 지고, 마지막 통장까지 접었다.<br>이틀 동안, 300명.</figcaption>
+          <span class="sfx" aria-hidden="true">상 접는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="뒤에서 본 와이드. 도훈과 서아가 접은 상을 나눠 들고 눈 덮인 거리를 멀어져 간다. 두 사람 모두 어두운 긴 코트, 등 뒤로 발자국이 이어진다. 왼쪽에 낮은 가게들과 먼 교차로. 짙은 남색 황혼, 따뜻한 주황 창문과 거리등의 둥근 빛무리.">
+          <figcaption class="narration">300명의 돈 210억이,<br>한 은행에 걸리지 않게 됐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>펀드는, 아직 준비 중인데.</p>
+          <p class="bubble left"><span class="who">강도훈</span>이 사람들이, 1호 고객입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 청람리서치 사무실 와이드. 스탠드 하나만 켜져 있다. 코트를 벗고 소매를 걷어 올린 도훈이 빈 서류들과 동그라미·화살표만 있는 노트를 펼쳐 놓고 앉아 있고, 맞은편에 서아가 두툼한 출력물과 펜을 들고 앉아 있다. 창은 검고 모서리에 성에, 멀리 도시 불빛. 따뜻한 호박색 램프빛과 차가운 남색 그림자.">
+          <figcaption class="narration">돈을 맡는 일은, 돈을 지키는 일부터였다.</figcaption>
+          <span class="sfx small" aria-hidden="true">형광등</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>등록이 끝나야 돈을 받을 수 있어요. 그때까지, 뭐 하죠?</p>
+          <p class="bubble left"><span class="who">강도훈</span>사람을 더 만납시다. 숫자는, 그다음입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 태강금융 본사 최상층 라운지 와이드. 짙은 가죽 의자에 앉은 서태강이 무릎 위에 접힌 부채를 올려 두고 있고, 낮은 호박색 램프가 옆에 있다. 오현철이 무거운 책상 앞에 서서 겨드랑이에 가죽 서류 케이스를 끼고, 빈 가로줄만 있는 종이 한 장을 들고 있다. 짙은 목재 벽, 두꺼운 커튼, 밤의 창밖 스카이라인. 깊은 호박색 로우키.">
+          <figcaption class="narration"><b>같은 시각, 태강빌딩.</b><br>보고는, 짧았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">오현철</span>지점 앞에서, 예금자들에게 통장을 나눠 주라고 했다고 합니다.</p>
+          <p class="bubble right"><span class="who">서태강</span>…내 은행 고객한테.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="서태강의 미디엄 클로즈업. 은발을 뒤로 넘기고 두꺼운 검은 뿔테 안경, 볼살이 턱을 덮는다. 계산을 하는 사람의 서늘하고 예의 바른 반쯤의 미소. 프레임 아래쪽에 옥반지 낀 손이 반쯤 편 부채를 쥐고 있다. 뒤로 호박색 램프와 어두운 방. 한쪽 얼굴에 깊은 호박색, 반대쪽에 짙은 그늘.">
+          <figcaption class="narration">회장은 화를 내지 않았다.<br>화를 내는 사람은, 아무것도 못 하니까.</figcaption>
+          <span class="sfx" aria-hidden="true">부채 펴는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">오현철</span>금감원에 넣을 수 있습니다. 청람이 불법 투자자문을 했다고.</p>
+          <p class="bubble right"><span class="who">서태강</span>사람을 모으는 놈은, 사람으로 잃게 해야지.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep17-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 라운지 책상 위를 내려다본 클로즈업. 가운데에 글자·주소·도장 자국 하나 없는 두툼한 크림색 봉투가 봉해진 채 놓여 있고, 옥반지 낀 큰 손 하나가 그 위에 평평하게 얹혀 있다. 옆에 접어 놓은 짙은 부채, 화면 가장자리에 청자 찻잔과 가죽 서류 케이스의 모서리. 깊은 호박색 램프빛, 떠 있는 먼지, 얕은 심도.">
+          <figcaption class="narration">그날 밤, 우리 이름이 적힌 종이가<br>금융감독원으로 갔다.</figcaption>
+          <span class="sfx" aria-hidden="true">부채 접는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">금융감독원에 넣어. 청람 불법 투자자문.<br>조사는, 천천히 오게 하지.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">17화 끝 · 20컷</span>
+      
+      <p class="end-line">그날 밤, 우리 이름이 적힌 종이가<br>금융감독원으로 갔다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep16">‹ 16화 다시 보기</a>
+        <span class="is-off">현재 화 · 17화</span>
+        <a href="#ep18">18화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep18" aria-label="18화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep18-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">18화 · 20컷</span>
+            <h3>3월 11일</h3>
+            <p>팔 준비를 하고 있었다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep18">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        18화 바로 읽기
+      </a>
+      <p class="cta-sub">17화 끝 · 다음 18화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 18화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-18" hidden>
+    <div class="reader" id="reader-18">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2011년 3월 11일 오후, 여의도 뒷골목 2층 청람리서치 사무실. 철제 책상에 앉아 낡은 모니터를 돌아보는 도훈의 옆모습. 모니터에는 글자 없이 흐릿한 지도 형태와 물결 무늬만. 책상 위 휴대폰, 의자 등받이에 걸친 얇은 코트. 먼지 낀 큰 창으로 들어오는 차가운 회색 오후빛과 천장 형광등.">
+          <figcaption class="narration"><b>2011년 3월 11일. 오후 2시 46분.</b><br>여의도는, 평소와 같았다.</figcaption>
+          <span class="sfx" aria-hidden="true">뉴스 속보음</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="모니터 화면만 가득 잡은 클로즈업. 글자·숫자·로고·자막 없이, 흐릿한 해안선 지도 윤곽과 넓은 흰 물결 띠, 옅은 진동 물결만이 회청색으로 번진다. 화면 유리에 비친 형광등 빛과 먼지.">
+          <figcaption class="narration">화면 아래로, 바닷물이 마을을 삼키고 있었다.<br>설명은, 필요 없었다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="증권사 객장 전경. 벽 전광판에는 글자·숫자 없이 바닥까지 떨어지는 푸른 사선과 푸른 아래 화살표만. 회색 의자에서 일어선 중년·노년 투자자들, 입을 가린 여자, 가방을 움켜쥔 손, 뒤로 밀린 의자. 전광판의 푸른 빛이 올려다보는 얼굴들을 비춘다.">
+          <figcaption class="narration">3월 11일, 코스피 1,961.<br>사흘 뒤, 1,882. 팔십 포인트가, 사흘 만에 사라졌다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성거림</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">다 팔아. 지금이라도, 다 팔아야 돼.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="전광판 표면만 잡은 익스트림 클로즈업. 어두운 패널 위로 가파르게 떨어지는 푸른 사선 여러 개와 푸른 아래 화살표, 나머지는 빈 면. 패널 유리에 비친 객장의 흐릿한 사람들 그림자.">
+          <figcaption class="narration">전광판은, 아무 말도 하지 않았다.<br>그런데 객장의 모든 사람이, 같은 말을 하고 있었다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 책상 앞, 수화기를 귀에 댄 윤서아의 미디엄 샷. 턱선 단발과 일자 앞머리, 얇은 은테 안경, 왼쪽 눈 밑 작은 점. 다른 손에는 글자 없는 출력물 뭉치. 어깨가 굳고 눈썹이 모인 채 모니터 쪽을 본다. 차가운 회색 창빛.">
+          <figcaption class="narration">서아의 보고는, 늘 숫자로 시작했다.<br>그날은, 손이 먼저 떨렸다.</figcaption>
+          <span class="sfx" aria-hidden="true">수화기 지지직</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">반도체, 부품, 다 빠집니다. 저희 것도요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="태강금융 사무실, 검은 정장 차림의 박진우가 의자에 깊이 기대어 수화기를 귀에 댄 채 비웃는 미디엄 샷. 젤로 넘긴 흑발, 치켜 올린 얇은 눈썹, 두꺼운 금시계, 오른손 새끼의 금반지. 뒤로 금빛이 비스듬히 드는 유리창과 흐릿한 여의도 스카이라인.">
+          <figcaption class="narration">박진우는, 태강금융 세일즈팀장이었다.<br>그의 충고는, 늘 정확히 반대였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">던져. 내가 말이야, 너한테만 말하는 거야.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 책상에 앉아 검은 슬래브 스마트폰을 귀에 댄 도훈의 미디엄 클로즈업. 무표정한 얼굴, 좁고 날카로운 외눈꺼풀 눈, 두꺼운 일자 눈썹, 옅은 수염 자국. 시선은 책상 위 모니터로 내려가 있다. 창에서 드는 차가운 회색 빛이 한쪽 뺨만 밝힌다.">
+          <figcaption class="narration">나는, 대답 대신 숫자를 물었다.<br>그가, 처음으로 말을 더듬었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>팔면, 얼마가 남습니까.</p>
+          <p class="bubble right"><span class="who">박진우 (전화)</span>…그걸, 왜 나한테 물어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 사무실. 책상 램프 아래 도훈이 노트를 펼쳐 놓고 연필을 든 채, 글자 없이 표·화살표·동그라미만 그려진 면을 가리킨다. 맞은편에 서서 팔짱을 낀 윤서아가 노트를 내려다본다. 창밖은 짙은 남색, 책상 위 출력물 더미와 식은 커피잔.">
+          <figcaption class="narration">그날 밤, 나는 아무것도 팔지 않았다.<br>대신, 노트에 세 줄을 그렸다.</figcaption>
+          <span class="sfx" aria-hidden="true">연필 긁는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left"><span class="who">강도훈</span>일본이 멈추면, 대신 만드는 회사가 웃습니다.</p>
+          <p class="bubble right"><span class="who">윤서아</span>그게, 지금 사라는 말이에요?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 키보드 위에 놓인 도훈의 두 손 클로즈업. 왼손목의 가는 은색 시계. 화면 가장자리에는 글자 없이 푸른 회색 기둥과 빈 막대만 보이는 모니터 모서리. 오른손 검지가 키 위에 막 닿으려는 순간, 어깨와 소매만 프레임 안에.">
+          <figcaption class="narration">3월 16일 아침.<br>나는, 반도체와 부품을 샀다. 파는 사람의 손에서.</figcaption>
+          <span class="sfx" aria-hidden="true">키보드 두드리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">수량은, 나눠서. 사흘에 걸쳐서.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 앞 투샷. 글자 없는 출력물을 두 손으로 든 윤서아가 굳은 얼굴로 도훈을 내려다보고, 도훈은 의자에 앉아 고개를 들어 그녀를 본다. 책상 위 서류와 모니터, 창밖은 여전히 회색. 두 사람 사이의 좁은 거리.">
+          <figcaption class="narration">3월 18일. 평가손실, 1억 3,000만 원.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 바스락</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>1억 3천입니다. …그만하죠.</p>
+          <p class="bubble left"><span class="who">강도훈</span>네. 알고 있습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 오른손만 잡은 타이트 클로즈업. 무릎 위에 얹힌 손가락이 살짝 굽은 채 미세하게 떨리고 있다. 짙은 회색 정장 바지, 가는 은색 시계줄. 옆에서 드는 차가운 창빛만이 손등을 비추고 나머지는 깊은 그늘.">
+          <figcaption class="narration">그날 밤, 사무실 창가에 서 있었다.<br>무섭지 않았다면, 거짓말이다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 정물. 글자 없는 두툼한 서류 뭉치와 빈 면 봉투, 종이컵 두 개, 붉은 원형 도장 자국 하나. 뒤로 서 있는 도훈과 그 옆에서 봉투를 내려다보는 윤서아의 상반신이 흐릿하게. 오후의 납작한 회색 빛.">
+          <figcaption class="narration">같은 주, 금감원에서 서류 요구서가 왔다.<br>제보자는, 끝까지 이름이 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>청람 불법 자문. …그렇게 적혀 있었어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>적을 건, 나중에 우리가 정하죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="4월 초 객장 전경. 전광판에는 글자 없이 바닥에서 위로 올라오기 시작한 붉은 계단식 선과 붉은 위쪽 화살표. 회색 의자에 앉은 사람들이 고개를 들고, 한 노인이 안경을 고쳐 쓴다. 창으로 드는 금빛 오후 빛이 먼지와 함께 비스듬히 들어온다.">
+          <figcaption class="narration">4월 첫 주. 시장이, 방향을 바꿨다.<br>지진은 공급을 끊었고, 시장은 수요를 팔았다.</figcaption>
+          <span class="sfx" aria-hidden="true">전광판 딩동</span>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="전광판 표면 클로즈업. 어두운 패널 위로 계단처럼 올라가는 붉은 선과 붉은 위쪽 화살표 여러 개, 나머지는 빈 면. 유리에 비친 사람들의 흐릿한 얼굴과 금빛 창빛.">
+          <figcaption class="narration">4월 21일. 코스피 2,150.<br>가장 먼저 오른 건, 대신 만들 수 있는 회사들이었다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 책상 앞, 모니터를 보는 도훈의 옆얼굴 미디엄 샷. 화면에는 글자 없이 붉은 계단 그래프와 빈 막대만. 책상 위 서류 뭉치와 은색 시계를 찬 손. 늦은 오후 금빛이 창틀을 지나 어깨와 턱선을 태우고, 방 안은 짙은 그늘.">
+          <figcaption class="narration">계좌는, 6억 9,000만 원이었다.<br>그중 2억은, 펀드 설립 자본금으로 묶어 두었다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 미디엄 클로즈업. 은테 안경 너머 눈이 부드럽게 풀리고 입꼬리가 아주 작게 올라간, 좀처럼 보기 힘든 웃음. 가슴 앞에 글자 없는 서류 뭉치를 안고 있다. 금빛 오후 빛이 단발 끝과 볼을 감싸고, 뒤로 흐릿한 사무실.">
+          <figcaption class="narration">서아가, 웃었다.<br>3년 동안, 두 번째였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>안 팔아서, 이겼네요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>버틴 쪽이, 이겼습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위에 펼쳐진 글자 없는 설립 서류들, 빈 칸과 흐릿한 가로줄, 붉은 원형 도장 자국. 그 위로 도훈의 손이 만년필을 쥐고 서명 자리에 닿기 직전. 맞은편에 선 윤서아가 서류를 내려다본다. 금빛이 책상 모서리를 가로지른다.">
+          <figcaption class="narration">펀드 이름은, 아직 없었다.<br>자본금 2억. 서류는, 이미 다 갖춰 두었다.</figcaption>
+          <span class="sfx" aria-hidden="true">펜 뚜껑 닫는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>사람은, 제가 모을게요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>숫자는, 제가 보죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="해질 무렵 사무실. 도훈이 책상에 앉아 스마트폰을 귀에 댄 채 창밖을 본다. 받지 않는 전화. 창밖 여의도는 주황과 남색이 섞여 있고, 방 안은 램프 하나만 켜져 있다. 책상 위 서류와 식은 커피, 긴 그림자.">
+          <figcaption class="narration">4월 28일 저녁.<br>서아는, 전화를 받지 않았다.</figcaption>
+          <span class="sfx small" aria-hidden="true">신호음</span>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="2011년 낡은 아파트 거실. 값싼 갈색 재킷을 입은 윤태식이 낡은 갈색 소파에 앉아 고개를 숙인 채, 글자 없는 흰 통지서를 두 손에 들고 있다. 짧은 회색 머리, 깊게 팬 피로, 굽은 어깨. 문가에 가방을 든 채 굳어 선 윤서아. 식탁 위 보온병과 사기그릇, 커튼이 쳐진 창, 백열전구 하나의 따뜻하고 탁한 빛.">
+          <figcaption class="narration">그날 밤, 서아의 집.<br>아버지의 손에, 종이 한 장이 들려 있었다.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 펴는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤태식</span>회사가, 나한테 명예를 주래.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…아빠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep18-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 타이트 클로즈업. 은테 안경은 벗지 않은 채, 눈에 물기가 차오르지만 흘리지 않고 입술을 굳게 다문 얼굴. 프레임 아래쪽에 아버지의 손이 쥔 흰 통지서 모서리만 걸려 있다. 뒤로 흐릿한 탁한 전구 빛과 낡은 벽지.">
+          <figcaption class="narration">명예퇴직. 태강증권 영업3본부.<br>아버지의 이름은, 윤태식이었다.<br>2009년에 잘린 자리를 다시 들어간 계약직. 회사는 그걸, 명예라고 불렀다.</figcaption>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">18화 끝 · 20컷</span>
+      
+      <p class="end-line">명예퇴직. 태강증권 영업3본부.<br>회사는 그걸, 명예라고 불렀다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep17">‹ 17화 다시 보기</a>
+        <span class="is-off">현재 화 · 18화</span>
+        <a href="#ep19">19화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep19" aria-label="19화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep19-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">19화 · 20컷</span>
+            <h3>8월 9일</h3>
+            <p>네 펀드, 3일 안에 환매런 난다</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep19">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        19화 바로 읽기
+      </a>
+      <p class="cta-sub">18화 끝 · 다음 19화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 19화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-19" hidden>
+    <div class="reader" id="reader-19">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2011년 7월 한여름 오후, 여의도 뒷골목 2층 청람리서치 사무실. 셔츠 소매를 걷어붙인 도훈이 철제 책상에 앉아 모니터를 본다. 구석에서 고개를 돌리는 낡은 선풍기, 반쯤 내린 블라인드, 책상 위 생수병. 창밖은 하얗게 뜨거운 오후.">
+          <figcaption class="narration"><b>2011년 7월.</b><br>여의도는 더위에 늘어져 있었다.<br>나는, 팔 준비를 하고 있었다.</figcaption>
+          <span class="sfx" aria-hidden="true">선풍기 돌아가는 소리</span>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 마우스에 얹힌 도훈의 오른손 클로즈업. 검지가 버튼을 막 누르려는 순간, 다섯 손가락이 자연스럽다. 왼쪽 가장자리에 화면 빛이 새는 모니터 모서리와 글자 없는 빈 주문서, 왼손목의 가는 은색 시계. 차가운 형광등 빛.">
+          <figcaption class="narration">7월 14일.<br>계좌의 모든 주식을, 현금으로 바꿨다.</figcaption>
+          <span class="sfx" aria-hidden="true">마우스 클릭</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">전량, 시장가로. 오늘 안에.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 안 투샷. 은테 안경의 윤서아가 글자 없는 서류 뭉치를 든 채 눈썹을 모으고 도훈을 내려다본다. 도훈은 의자에 앉아 고개를 들어 담담히 그녀를 본다. 두 사람 사이로 선풍기 바람에 종이가 살짝 들린다. 하얀 여름 빛.">
+          <figcaption class="narration">서아는, 이유를 묻지 않았다.<br>대신, 날짜를 물었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>그 큰 거, 언제인데요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>8월 9일.</p>
+          <p class="bubble right"><span class="who">윤서아</span>…그걸, 어떻게.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 큰 창을 등진 두 사람의 실루엣. 유리창에 굵은 빗방울이 맺히고, 창밖 여의도 거리에서 김이 올라간다. 반쯤 내린 블라인드, 멈춘 선풍기, 책상 위 서류 더미. 회청색 소나기 빛이 방 안을 가득 채운다.">
+          <figcaption class="narration">폭풍은 아직 오지 않았다.<br>대신, 소나기가 왔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">소나기</span>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="낡은 상담실 탁자 건너편, 윤서아가 글자 없는 서류와 명함을 중년 남자 고객에게 밀어 놓는다. 고객은 팔짱을 끼고 못 미덥다는 얼굴. 탁자 위 종이컵과 부채, 뒤쪽 벽에 선풍기. 오후의 하얗고 더운 빛.">
+          <figcaption class="narration">서아는 명함을 백 장 넘게 돌렸다.<br>아버지가 다니던 회사 근처에도 갔다.</figcaption>
+          <span class="sfx" aria-hidden="true">선풍기, 종이 넘기는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">고객</span>보장도 없이, 돈을 맡기라고?</p>
+          <p class="bubble right"><span class="who">윤서아</span>보장하는 사람은, 다 사기입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 사무실. 윤서아가 책상에 홀로 앉아 검은 유선 수화기를 귀에 대고 있다. 다른 손은 반쯤 열린 서랍 손잡이에 걸쳐 있고, 서랍 안에 글자 없는 흰 봉투 모서리가 보인다. 책상 램프의 작은 노란 빛, 창밖은 짙은 남색.">
+          <figcaption class="narration">아버지의 통지서는, 서랍 두 번째 칸에 있었다.<br>그녀는, 그걸 꺼내지 않았다.</figcaption>
+          <span class="sfx" aria-hidden="true">수화기 잡는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>아빠. 이번엔, 제가 벌게요.</p>
+          <p class="bubble right"><span class="who">윤태식 (전화)</span>…그래. 밥은, 먹고 다니니.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="8월 새벽, 도훈의 좁은 원룸. 벽에 붙은 작은 화면이 글자 없이 흐릿한 회색 화면과 붉은 띠만 비춘다. 화면 앞에 앉은 도훈의 옆얼굴, 셔츠 차림. 얇은 커튼으로 파란 새벽빛이 스며들고, 방은 어둡고 고요하다.">
+          <figcaption class="narration"><b>8월 6일, 새벽.</b><br>미국의 신용등급이 내려갔다.<br>2008년 이후, 처음이었다.</figcaption>
+          <span class="sfx" aria-hidden="true">뉴스 속보음</span>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="8월 9일 아침 증권사 객장 전경. 벽 전광판에는 글자·숫자 없이 바닥까지 수직으로 꽂히는 푸른 사선과 푸른 아래 화살표만. 회색 의자에서 일어선 중년·노년 투자자들, 손을 뻗어 전광판을 가리키는 남자, 입을 가린 여자. 창으로 드는 하얀 여름 아침 빛과 전광판의 푸른 빛.">
+          <figcaption class="narration"><b>8월 9일. 화요일.</b><br>코스피 1,801.35. -3.64%.<br>장중엔, 1,684.68까지 갔다.</figcaption>
+          <span class="sfx small" aria-hidden="true">웅성거림</span>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="객장 한쪽, 푸른 전광판 빛을 얼굴에 받은 노인의 클로즈업. 입을 벌려 외치고, 이마에 땀이 맺혀 있다. 뒤로 입을 틀어막은 여자와 의자를 움켜쥔 손이 흐릿하게. 푸른 빛과 깊은 그림자.">
+          <figcaption class="narration">객장에는, 파는 사람만 있었다.</figcaption>
+          <span class="sfx" aria-hidden="true">의자 밀리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">객장의 노인</span>1,600까지 간다더라.</p>
+          <p class="bubble right"><span class="who">객장의 여자</span>다 팔아. 지금이라도, 다 팔아야 돼.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="전광판 표면만 가득 잡은 익스트림 클로즈업. 어두운 패널 위로 거의 수직으로 떨어지는 푸른 사선 여러 줄과 푸른 아래 화살표, 나머지는 빈 면. 유리에 비친 객장 사람들의 흐릿한 머리와 창빛. 차갑고 창백한 푸른 팔레트.">
+          <figcaption class="narration">외국인은 하루에 1조 1,757억을 팔았다.<br>2008년 이후, 가장 큰 숫자였다.</figcaption>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 큰 창가에 등진 채 섬 도훈의 오버 더 숄더 와이드 샷. 셔츠 소매를 걷어붙이고 한 손을 허리에, 창밖 한강과 여의도가 하얗게 빛난다. 앞쪽 책상에는 등 돌린 모니터와 글자 없는 빈 종이들, 구석에 멈춘 선풍기와 종이상자.">
+          <figcaption class="narration">나는, 창가에 서 있었다.<br>등 뒤에서, 모니터가 빛났다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">시작됐습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 문이 열린 채, 윤서아가 글자 없는 서류를 쥐고 들어서며 도훈을 본다. 어깨가 굳고 숨이 가쁜 얼굴. 도훈은 책상에 앉은 채 천천히 고개를 든다. 열린 문 너머 복도 빛과 방 안의 푸른 모니터 빛이 섞인다.">
+          <figcaption class="narration">문이, 벌컥 열렸다.</figcaption>
+          <span class="sfx" aria-hidden="true">문 열리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>1,684까지 갔어요. 지금, 아무도 안 사요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>압니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 마우스를 쥔 도훈의 손 클로즈업, 검지가 버튼을 누르는 순간. 다섯 손가락이 자연스럽다. 옆에 글자 없는 빈 주문서와 볼펜, 모니터 가장자리의 푸른 빛. 어깨와 소매만 프레임에 걸린다. 차분한 클릭의 순간.">
+          <figcaption class="narration">나는, 샀다.<br>아무도 사지 않을 때.</figcaption>
+          <span class="sfx" aria-hidden="true">마우스 클릭</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">1차. 삼 분의 일.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 앞 투샷. 윤서아가 책상 모서리에 손을 짚고 몸을 숙여 도훈을 본다. 눈썹이 모이고 입술이 굳은 얼굴. 도훈은 의자에 앉아 고개를 들어 그녀를 똑바로 본다. 책상 위 서류와 모니터, 방 안은 푸르고 납작한 빛.">
+          <figcaption class="narration">서아의 손이, 책상 모서리를 짚었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>지금 사라고요? 아직 안 끝났어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>그래서, 나눠 삽니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="도훈의 얼굴 타이트 클로즈업, 살짝 낮은 앵글. 푸른 모니터 빛이 한쪽 뺨과 턱선을 비추고 반대쪽은 깊은 그늘. 두꺼운 일자 눈썹, 좁은 눈, 다물린 얇은 입술이 막 열리려는 순간. 흔들림 없는 눈빛. 배경은 흐릿한 사무실.">
+          <figcaption class="narration">3년 전, 같은 자리에서 나는 팔았다.<br>이번엔, 다르게 산다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble left">공포는 하루에 끝나지 않는다.<br>그래서 사흘에 나눠 산다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤의 사무실. 램프 하나와 모니터 빛뿐인 방에서 도훈이 혼자 앉아 마우스를 쥐고 있다. 소매 걷은 셔츠, 책상 위 빈 주문서와 식은 커피. 뒤쪽 의자들은 비어 있고, 창밖은 짙은 남색 도시 불빛. 고요한 집중.">
+          <figcaption class="narration">이튿날, 또 빠졌다.<br>나는, 또 샀다.</figcaption>
+          <span class="sfx" aria-hidden="true">키보드 두드리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">2차. 삼 분의 일.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="이른 아침 사무실, 책상 위에 나란히 놓인 글자 없는 빈 주문서 세 장. 마지막 장 위에 도훈의 손이 얹혀 있고, 창으로 얇은 아침 빛이 비스듬히 들어온다. 뒤로 의자에 기대 앉은 도훈의 상반신이 흐릿하게. 지친 듯 담담한 공기.">
+          <figcaption class="narration">사흘째.<br>마지막 삼 분의 일.<br>손은, 떨리지 않았다.</figcaption>
+          <span class="sfx" aria-hidden="true">마우스 클릭</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">3차. 나머지 전부.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="8월 마지막 주 객장 전경. 전광판에는 글자 없이 바닥에서 위로 계단처럼 올라가는 붉은 선과 붉은 위쪽 화살표. 회색 의자에서 몸을 앞으로 숙인 투자자들, 한 남자가 손뼉을 마주친다. 창으로 드는 금빛 오후 빛과 붉은 잔광.">
+          <figcaption class="narration"><b>8월 마지막 주.</b><br>시장은, 돌아섰다.</figcaption>
+          <span class="sfx" aria-hidden="true">전광판 딩동</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">올라간다! 다시, 올라간다!</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="늦여름 오후 사무실. 윤서아가 모니터 앞에 두 손을 얹고 화면을 들여다보고, 도훈이 의자에 앉아 같은 화면을 본다. 화면에는 글자 없이 붉은 계단 그래프와 빈 막대만. 금빛이 창틀을 지나 두 사람의 어깨를 비스듬히 태운다. 담담하고 묵직한 정적.">
+          <figcaption class="narration">8월 31일.<br>계좌는 8억 1,200만 원.<br>1회차에 내가 잃은 숫자. 이번엔, 내가 만든 숫자였다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>…8억, 넘었어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>네.</p>
+          <p class="bubble right"><span class="who">윤서아</span>웃으셔도 되는데.</p>
+          <p class="bubble left"><span class="who">강도훈</span>…아직, 아닙니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep19-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤, 고층 빌딩 유리벽 사무실. 넥타이를 푼 검은 정장의 박진우가 유리창 앞에 서서 검은 스마트폰을 귀에 대고 있다. 젤로 넘긴 흑발, 치켜 올린 얇은 눈썹, 눈은 웃지 않는 서늘한 미소, 두꺼운 금시계와 새끼손가락 금반지. 유리에 비친 여의도 야경과 그의 얼굴, 차가운 청색 밤.">
+          <figcaption class="narration">같은 시각.<br>박진우는, 누군가와 통화하고 있었다.</figcaption>
+          <span class="sfx" aria-hidden="true">수화기 끊는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">박진우 (전화)</span>형. 이번엔, 제가 판을 짜죠.</p>
+          <p class="bubble right"><span class="who">박진우</span>…네 펀드, 3일 안에 환매런 난다.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">19화 끝 · 20컷</span>
+      
+      <p class="end-line">8억 1,200만 원.<br>1회차에 내가 잃은 숫자. 이번엔, 내가 만든 숫자였다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep18">‹ 18화 다시 보기</a>
+        <span class="is-off">현재 화 · 19화</span>
+        <a href="#ep20">20화 보기 ›</a>
+      </nav>
+
+      <a class="next" href="#ep20" aria-label="20화 보기">
+        <div class="next-in">
+          <img class="next-thumb" src="ep20-cut01.jpg" alt="" width="48" height="62">
+          <div class="next-t">
+            <span class="next-k">20화 · 20컷</span>
+            <h3>청람자산운용</h3>
+            <p>태강금융, 100억에 지분 30퍼센트</p>
+          </div>
+          <span class="next-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="cta" href="#ep20">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        20화 바로 읽기
+      </a>
+      <p class="cta-sub">19화 끝 · 다음 20화 · 1~20화 400컷 공개</p>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 20화 · 20컷 ═══════════ -->
+  <div class="ep-view" id="view-20" hidden>
+    <div class="reader" id="reader-20">
+
+      <!-- CUT 1 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut01.jpg" width="1086" height="1448" fetchpriority="high"
+               alt="2011년 9월 초 아침, 여의도 뒷골목 2층 청람리서치 사무실. 책상 위 전화 세 대가 동시에 울리고, 수화기를 든 윤서아가 몸을 돌린 채 도훈을 본다. 도훈은 창가에 서서 코트를 벗지 않은 채다. 창밖은 초가을의 흰 빛, 방 안은 낡은 형광등과 서류 더미.">
+          <figcaption class="narration"><b>2011년 9월.</b><br>박진우의 말은, 틀리지 않았다.<br>다음 날 아침, 전화가 세 대 동시에 울렸다.</figcaption>
+          <span class="sfx small" aria-hidden="true">전화벨</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">해지 신청입니다. 오늘만, 서른두 건.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 2 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut02.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 해지 신청서 더미 클로즈업. 글자 없이 흐릿한 줄과 붉은 도장 자국만 있는 종이들, 오른쪽에서 들어온 도훈의 손이 맨 위 장을 엄지와 검지로 집어 든다. 옆에 은색 손목시계와 볼펜, 식은 커피.">
+          <figcaption class="narration">사흘 안에 절반이 빠진다고 했다.<br>그의 계산은, 늘 정확했다.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 넘기는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">전부, 돌려드리죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 3 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut03.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 안 투샷. 윤서아가 책상 모서리에 손을 짚고 몸을 숙여 도훈을 본다. 눈썹이 모이고 입술이 굳은 얼굴. 도훈은 의자에 앉아 고개를 들어 담담히 그녀를 본다.">
+          <figcaption class="narration">서아는 끝까지 계산을 놓지 않았다.<br>나는, 그 계산을 뒤집었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>다 돌려주면, 남는 게 없어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>남는 게, 뭐죠?</p>
+          <p class="bubble right"><span class="who">윤서아</span>…사람이요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 4 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut04.jpg" width="1086" height="1448" loading="lazy"
+               alt="이틀째 밤, 사무실. 윤서아가 장부를 펴고 금액 대신 동그라미와 화살표만 그려 넣는다. 옆에 앉은 도훈은 가슴 위로 잘려 손이 화면에 보이지 않고, 고개를 숙인 채 지친 얼굴. 탁자 위 계산기와 식은 커피잔, 창밖은 짙은 남색.">
+          <figcaption class="narration">첫날, 108억이 나갔다.<br>이틀째, 41억.<br>사무실은 조용했다. 파산하는 방은, 늘 조용하다.</figcaption>
+          <span class="sfx" aria-hidden="true">계산기 두드리는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>내일이면, 60억도 안 남아요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>그럼, 60억으로 시작하죠.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 5 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut05.jpg" width="1086" height="1448" loading="lazy"
+               alt="사흘째 아침, 낡은 건물의 계단과 복도. 얇은 가을 겉옷을 입은 노인과 중년 여성들이 표지가 민무늬인 통장을 손에 쥐고 줄을 서 있다. 창으로 드는 아침 빛, 녹슨 계단 손잡이.">
+          <figcaption class="narration"><b>사흘째 아침.</b><br>계단에, 사람이 서 있었다.</figcaption>
+          <span class="sfx small" aria-hidden="true">발소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">여기, 청람 맞아?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 6 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut06.jpg" width="1086" height="1448" loading="lazy"
+               alt="노인 클로즈업. 흰 머리에 주름진 얼굴, 얇은 겉옷. 빈 표지 통장을 두 손으로 내밀며 도훈을 올려다본다. 도훈의 손이 통장을 받는다. 사무실 문틈으로 새는 형광등 빛.">
+          <figcaption class="narration">환매런이 온 자리에, 예금 줄이 섰다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">네가 그때, 은행 말고 저한테 물어보라고 했잖아.</p>
+          <p class="bubble right">안 뺀다. 아니, 더 맡긴다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 7 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut07.jpg" width="1086" height="1448" loading="lazy"
+               alt="윤서아의 손 클로즈업. 붉어진 손끝으로 펜을 쥔 채 빈 칸만 늘어선 신청서 위에 손을 얹고 있다. 손가락이 또렷하고, 서류에는 이름도 숫자도 없는 빈 줄만 있다. 옆에 같은 서류 뭉치, 뒤로 줄이 이어진다.">
+          <figcaption class="narration">사흘 동안, 300명 중 271명이 남았다.<br>그리고, 412명이 새로 왔다.</figcaption>
+          <span class="sfx" aria-hidden="true">펜 긋는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">(작게) …숫자가, 이상해요. 사람이, 늘었어요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 8 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut08.jpg" width="1086" height="1448" loading="lazy"
+               alt="밤, 고층 유리벽 사무실. 박진우가 유리창에 등을 지고 서서 스마트폰을 귀에 대고 있다. 넥타이를 푼 검은 정장, 두꺼운 금시계, 새끼손가락 금반지. 유리에 비친 여의도 야경.">
+          <figcaption class="narration">같은 시각, 박진우의 계산이 틀렸다.</figcaption>
+          <span class="sfx" aria-hidden="true">수화기 잡는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right">돈은 빠졌는데, 왜 사람은 늘어.</p>
+          <p class="bubble right">…사백 명이, 더?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 9 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut09.jpg" width="1086" height="1448" loading="lazy"
+               alt="사무실 밤, 창가. 도훈이 서 있고 서아가 커피 두 잔을 들고 옆에 선다. 유리에 비친 두 사람과 형광등, 창밖 여의도 불빛. 지친 듯 담담한 공기.">
+          <figcaption class="narration">환매런은, 사흘 만에 끝났다.<br>대신, 사람이 남았다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>이제, 등록만 남았어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>등록은, 사람이 하는 겁니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 10 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut10.jpg" width="1086" height="1448" loading="lazy"
+               alt="10월, 사무실 바닥에 쌓인 서류 상자와 등록 신청 서류 묶음. 윤서아가 상자에 서류를 담고, 도훈이 글자 없는 목록을 손끝으로 짚으며 확인한다. 오후의 흰 빛, 서류에 덮인 책상.">
+          <figcaption class="narration">투자일임업 등록.<br>자본금, 인력, 전산, 그리고 3년치 기록.</figcaption>
+          <span class="sfx" aria-hidden="true">종이 묶는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>금감원이, 작년 제보 건도 본대요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>그럼, 같이 보여주죠. 우리가 한 일을.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 11 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut11.jpg" width="1086" height="1448" loading="lazy"
+               alt="책상 위 감독당국 종결 통지서 클로즈업. 글자 없이 흐릿한 줄과 붉은 원형 도장 자국, 접힌 자국만 있다. 도훈의 손끝이 서류를 밀고, 옆에 서아의 손이 놓여 있다.">
+          <figcaption class="narration">조사는, 혐의 없음으로 끝났다.<br>제보자는, 끝까지 이름이 없었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>이게, 저희 이력서가 됐네요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>적을 사람은, 이제 우리가 정합니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 12 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut12.jpg" width="1086" height="1448" loading="lazy"
+               alt="12월 초 사무실. 도훈과 윤서아가 빈 면과 붉은 도장 자국만 있는 등록증을 두 손으로 함께 들어 보인다. 서로를 보지 않고 문서를 본다. 겨울 오후의 흰 빛, 입김이 보이는 차가운 공기.">
+          <figcaption class="narration"><b>12월 2일.</b><br>투자일임업 등록이, 승인됐다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>…3년, 걸렸네요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>3년 만에, 여기까지 왔습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 13 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut13.jpg" width="1086" height="1448" loading="lazy"
+               alt="이사 날, 12평 사무실이 텅 비었다. 벽에 남은 액자 자국, 낡은 형광등, 구석에 세워 둔 말린 매트. 도훈이 마지막 상자를 가슴에 안은 채 문가에서 한 번 돌아보고, 서아가 코트를 입고 뒤에 선다.">
+          <figcaption class="narration">12평, 계단 넷, 화장실 하나.<br>3년이었다.</figcaption>
+          <span class="sfx" aria-hidden="true">문 닫히는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>여기서, 다 했네요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>여기서, 시작했고요.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 14 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut14.jpg" width="1086" height="1448" loading="lazy"
+               alt="여의도 고층 오피스. 바닥까지 이어진 유리창 앞에 도훈과 윤서아가 나란히 서서 도시를 본다. 뒷모습, 두 사람은 방 안쪽에서 작게 보이고 긴 그림자가 바닥으로 뻗는다. 금빛 오후 빛, 빈 책상과 화분, 글자 없는 벽 패널.">
+          <figcaption class="narration">여의도 18층.<br>창 하나가, 예전 사무실보다 컸다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>…여기서, 사람을 기다리면 되겠네요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>네. 이제, 기다릴 수 있습니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 15 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut15.jpg" width="1086" height="1448" loading="lazy"
+               alt="새 오피스 문 앞. 갈색 카디건에 체크 셔츠, 두꺼운 둥근 안경, 곱슬 회색 머리의 60대 남자(김만복)가 목도리를 두르고 보온병을 든 채 도훈을 본다. 도훈이 유리문 손잡이를 잡은 채 들어서다 멈추고, 뒤에 윤서아가 서류를 안고 선다.">
+          <figcaption class="narration">3년 전, 자료실에서 서류를 내주던 사람이,<br>문 앞에 서 있었다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">…자료실, 김만복입니다. 기억하시죠?</p>
+        </div>
+      </figure>
+
+      <!-- CUT 16 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut16.jpg" width="1086" height="1448" loading="lazy"
+               alt="김만복 클로즈업. 두꺼운 안경 너머 눈시울이 붉고, 입꼬리가 작게 올라간다. 한 손에 보온병 뚜껑, 다른 손에 빈 표지 통장과 흰 봉투. 뒤로 금빛 창과 도시 윤곽이 흐릿하다.">
+          <figcaption class="narration">그는, 내 리포트를 3년 동안 모았다고 했다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">네가 3년 전에 한 말, 다 맞더라.</p>
+          <p class="bubble right">10년 뒤에 다 맞는다고 했지. 3년 만에, 다 맞았어.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 17 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut17.jpg" width="1086" height="1448" loading="lazy"
+               alt="새 오피스 유리벽 앞, 몇 걸음 물러선 미디엄 투샷. 지점장이 봉투를 내밀고 도훈이 두 손으로 받는다. 봉투 안에는 빈 줄만 있는 접힌 종이. 두 사람의 온몸이 잡혀 손은 작게 보이고, 금빛 오후 빛이 바닥에 내려앉는다.">
+          <figcaption class="narration">2009년 12월, 사표를 받던 손이,<br>이제 내게 명단을 건넸다.</figcaption>
+        </div>
+        <div class="say">
+          <p class="bubble right">내 돈은, 아직 네가 굴리고 있지.</p>
+          <p class="bubble right">이번엔, 우리 지점 사람들 돈이다. 마흔 명.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 18 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut18.jpg" width="1086" height="1448" loading="lazy"
+               alt="회의실, 가슴 위로 잘린 구도. 긴 탁자 위에 서명란이 빈 계약서 여러 장과 붉은 도장 자국, 옆에 펜과 서류 폴더. 도훈과 윤서아가 탁자 건너편에 서서 서류를 내려다본다. 손은 화면 아래로 잘려 있다. 유리벽 너머 금빛 여의도와 강.">
+          <figcaption class="narration"><b>12월 20일.</b><br>청람자산운용 1호 펀드, 500억.</figcaption>
+          <span class="sfx" aria-hidden="true">도장 찍는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">윤서아</span>500억, 모였어요.</p>
+          <p class="bubble left"><span class="who">강도훈</span>네. 이제, 시작입니다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 19 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut19.jpg" width="1086" height="1448" loading="lazy"
+               alt="출범 자리, 새 오피스 로비. 앞쪽에 선 사람들은 어깨와 등만 보이는 흐릿한 실루엣. 그 뒤로 김만복이 보온병을 들고, 지점장과 윤서아가 나란히 서 있다. 유리벽 가장자리에 도훈이 홀로 서서 사람들을 본다. 금빛 오후 빛.">
+          <figcaption class="narration">1회차에 잃은 8억.<br>이번엔, 500억을 맡았습니다.<br><br>이번 판은, 내가 시장보다 먼저 안다.</figcaption>
+          <span class="sfx small" aria-hidden="true">박수</span>
+        </div>
+        <div class="say">
+          <p class="bubble left">(작게) …그런데, 이번엔 시장이 먼저 나를 봤다.</p>
+        </div>
+      </figure>
+
+      <!-- CUT 20 -->
+      <figure class="panel">
+        <div class="art">
+          <img src="ep20-cut20.jpg" width="1086" height="1448" loading="lazy"
+               alt="새 회의실, 유리벽 앞. 은발을 뒤로 넘긴 63세의 서태강이 검은 만다린 칼라 상의 차림으로 의자에 앉아 반쯤 편 부채를 손에 들고 도훈을 올려다본다. 테이블 위 글자 없는 제안서와 붉은 도장 자국, 옥반지. 도훈은 서서 그를 내려다본다.">
+          <figcaption class="narration"><b>그날 오후.</b><br>태강금융이, 공문을 보냈다.<br>100억 출자. 대신, 지분 30퍼센트.</figcaption>
+          <span class="sfx" aria-hidden="true">부채 펴는 소리</span>
+        </div>
+        <div class="say">
+          <p class="bubble right"><span class="who">서태강</span>돈은, 내가 먼저 대겠소.</p>
+          <p class="bubble right"><span class="who">서태강</span>대신, 네 회사의 30퍼센트를 주시오.</p>
+          <p class="bubble left"><span class="who">강도훈</span>…회장님.</p>
+        </div>
+      </figure>
+
+    </div>
+
+    <section class="end">
+      <span class="end-mark">20화 끝 · 20컷</span>
+            <span class="part-end">2부 완결 · 11~20화 · 2010.1 – 2011.12 · 200컷</span>
+      <p class="end-line">1회차에 잃은 8억.<br>이번엔, 500억을 맡았습니다.</p>
+
+      <nav class="ep-nav" aria-label="회차 이동">
+        <a href="#ep19">‹ 19화 다시 보기</a>
+        <span class="is-off">현재 화 · 20화</span>
+        <span class="is-off">3부 준비 중</span>
       </nav>
 
       <div class="next next-final">
         <div class="next-in">
           <span class="lock" aria-hidden="true">📈</span>
           <div class="next-t">
-            <span class="next-k">2009.3 – 2009.12 · 200컷</span>
-            <h3>1부 완결(1~10화, 200컷) 공개 · 2부(11~20화) 준비 중</h3>
-            <p>12월 31일, 여의도. 서태강을 만난다. 2부 · 11화 「1월, 다시 사는 법」에서.</p>
+            <span class="next-k">2010.1 – 2011.12 · 2부 200컷</span>
+            <h3>2부 완결(11~20화, 200컷) · 1~20화 400컷 공개</h3>
+            <p>태강금융이 100억에 지분 30퍼센트를 요구했다. 3부 · 21화 「박스권의 법칙」에서.</p>
           </div>
         </div>
       </div>
@@ -3456,7 +6413,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         목록으로
       </button>
-      <p class="cta-sub">1부 완결 · 1~10화 200컷 공개 · 2부(11~20화) 준비 중</p>
+      <p class="cta-sub">2부 완결 · 1~20화 400컷 공개 · 3부(21화~) 준비 중</p>
     </section>
 
   </div>
@@ -3526,7 +6483,8 @@
     "1": {
       badge: "EP.01",
       titleHtml: "상장폐지 당일,<br>2009년 3월 9일로 돌아왔다",
-      pickK: "1화",
+      pickK: "1부 · 1화",
+      part: "1부 · 1~10화",
       pickTitle: "상장폐지 당일, 2009년 3월 9일로 돌아왔다",
       date: "2026.12.11",
       star: "★ 9.8",
@@ -3542,7 +6500,8 @@
     "2": {
       badge: "EP.02",
       titleHtml: "이번엔,<br>바닥에서 산다",
-      pickK: "2화",
+      pickK: "1부 · 2화",
+      part: "1부 · 1~10화",
       pickTitle: "이번엔, 바닥에서 산다",
       date: "2026.12.11",
       star: "★ 9.9",
@@ -3558,7 +6517,8 @@
     "3": {
       badge: "EP.03",
       titleHtml: "아무도 안 읽는<br>리포트",
-      pickK: "3화",
+      pickK: "1부 · 3화",
+      part: "1부 · 1~10화",
       pickTitle: "아무도 안 읽는 리포트",
       date: "2026.12.11",
       star: "★ 9.9",
@@ -3574,7 +6534,8 @@
     "4": {
       badge: "EP.04",
       titleHtml: "5월,<br>첫 1억",
-      pickK: "4화",
+      pickK: "1부 · 4화",
+      part: "1부 · 1~10화",
       pickTitle: "5월, 첫 1억",
       date: "2026.12.11",
       star: "★ 9.9",
@@ -3590,7 +6551,8 @@
     "5": {
       badge: "EP.05",
       titleHtml: "선배가 준 종목은,<br>함정이었다",
-      pickK: "5화",
+      pickK: "1부 · 5화",
+      part: "1부 · 1~10화",
       pickTitle: "선배가 준 종목은, 함정이었다",
       date: "2026.12.11",
       star: "★ 9.9",
@@ -3606,7 +6568,8 @@
     "6": {
       badge: "EP.06",
       titleHtml: "터지는 날 —<br>나는 팔지 않는다",
-      pickK: "6화",
+      pickK: "1부 · 6화",
+      part: "1부 · 1~10화",
       pickTitle: "터지는 날 — 나는 팔지 않는다",
       date: "2026.12.11",
       star: "★ 9.9",
@@ -3622,7 +6585,8 @@
     "7": {
       badge: "EP.07",
       titleHtml: "여름의<br>봄",
-      pickK: "7화",
+      pickK: "1부 · 7화",
+      part: "1부 · 1~10화",
       pickTitle: "여름의 봄",
       date: "2026.12.12",
       star: "★ 9.9",
@@ -3638,7 +6602,8 @@
     "8": {
       badge: "EP.08",
       titleHtml: "1,718",
-      pickK: "8화",
+      pickK: "1부 · 8화",
+      part: "1부 · 1~10화",
       pickTitle: "1,718",
       date: "2026.12.12",
       star: "★ 9.9",
@@ -3654,7 +6619,8 @@
     "9": {
       badge: "EP.09",
       titleHtml: "두바이,<br>11월",
-      pickK: "9화",
+      pickK: "1부 · 9화",
+      part: "1부 · 1~10화",
       pickTitle: "두바이, 11월",
       date: "2026.12.12",
       star: "★ 9.9",
@@ -3670,7 +6636,8 @@
     "10": {
       badge: "EP.10",
       titleHtml: "12월의<br>사표",
-      pickK: "10화",
+      pickK: "1부 · 10화",
+      part: "1부 · 1~10화",
       pickTitle: "12월의 사표",
       date: "2026.12.12",
       star: "★ 9.9",
@@ -3682,10 +6649,180 @@
         likeCount: "wt3_ep10_like_count",
         comments: "wt3_ep10_comments"
       }
+    },
+    "11": {
+      badge: "EP.11",
+      titleHtml: "1월,<br>다시 사는 법",
+      pickK: "2부 · 11화",
+      part: "2부 · 11~20화",
+      pickTitle: "1월, 다시 사는 법",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,651",
+      likes: 116,
+      placeholder: "2010\ub144 1\uc6d4\uc758 \uc544\uc774\ud328\ub4dc, \uc5ec\ub7ec\ubd84\uc774\ub77c\uba74 \uc0c0\uc744\uae4c\uc694?",
+      keys: {
+        liked: "wt3_ep11_liked",
+        likeCount: "wt3_ep11_like_count",
+        comments: "wt3_ep11_comments"
+      }
+    },
+    "12": {
+      badge: "EP.12",
+      titleHtml: "손안의<br>컴퓨터",
+      pickK: "2부 · 12화",
+      part: "2부 · 11~20화",
+      pickTitle: "손안의 컴퓨터",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,612",
+      likes: 112,
+      placeholder: "1\ub144 \uc804 \ubc84\ub9b0 \uc6d0\uace0\uac00 \uc2dc\uc7a5 \ud45c\uc900\uc774 \ub41c\ub2e4\uba74, \ub2e4\uc2dc \uaebc\ub0b4\uaca0\uc5b4\uc694?",
+      keys: {
+        liked: "wt3_ep12_liked",
+        likeCount: "wt3_ep12_like_count",
+        comments: "wt3_ep12_comments"
+      }
+    },
+    "13": {
+      badge: "EP.13",
+      titleHtml: "5월 6일,<br>남들이 버린 것을 산다",
+      pickK: "2부 · 13화",
+      part: "2부 · 11~20화",
+      pickTitle: "5월 6일, 남들이 버린 것을 산다",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,584",
+      likes: 109,
+      placeholder: "5\uc6d4 6\uc77c, \uac1d\uc7a5\uc774 \ub2e4 \ud314 \ub54c \uc0b4 \uc218 \uc788\uc73c\uc2e0\uac00\uc694?",
+      keys: {
+        liked: "wt3_ep13_liked",
+        likeCount: "wt3_ep13_like_count",
+        comments: "wt3_ep13_comments"
+      }
+    },
+    "14": {
+      badge: "EP.14",
+      titleHtml: "회장의<br>식탁",
+      pickK: "2부 · 14화",
+      part: "2부 · 11~20화",
+      pickTitle: "회장의 식탁",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,547",
+      likes: 106,
+      placeholder: "\ubc31\uc5b5\uc744 \uac70\uc808\ud558\ub294 \uc790\ub9ac, \uc5ec\ub7ec\ubd84\uc774\ub77c\uba74 \ubc1b\uc558\uc744\uae4c\uc694?",
+      keys: {
+        liked: "wt3_ep14_liked",
+        likeCount: "wt3_ep14_like_count",
+        comments: "wt3_ep14_comments"
+      }
+    },
+    "15": {
+      badge: "EP.15",
+      titleHtml: "차화정",
+      pickK: "2부 · 15화",
+      part: "2부 · 11~20화",
+      pickTitle: "차화정",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,519",
+      likes: 103,
+      placeholder: "\ucc28\ud654\uc815, \uadf8 \ub2e8\uc5b4\ub97c 2\ub144 \uc804\uc5d0 \uc54c\uc558\ub2e4\uba74 \uc5b4\ub5bb\uac8c \ud558\uc168\uc744\uae4c\uc694?",
+      keys: {
+        liked: "wt3_ep15_liked",
+        likeCount: "wt3_ep15_like_count",
+        comments: "wt3_ep15_comments"
+      }
+    },
+    "16": {
+      badge: "EP.16",
+      titleHtml: "2,009",
+      pickK: "2부 · 16화",
+      part: "2부 · 11~20화",
+      pickTitle: "2,009",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,482",
+      likes: 101,
+      placeholder: "2,000\uc5d0\uc11c \uc804\ub7c9 \ub9e4\ub3c4, \uc5ec\ub7ec\ubd84\uc774\ub77c\uba74 \ud314\uc558\uc744\uae4c\uc694?",
+      keys: {
+        liked: "wt3_ep16_liked",
+        likeCount: "wt3_ep16_like_count",
+        comments: "wt3_ep16_comments"
+      }
+    },
+    "17": {
+      badge: "EP.17",
+      titleHtml: "예금자보호 한도<br>5,000만 원",
+      pickK: "2부 · 17화",
+      part: "2부 · 11~20화",
+      pickTitle: "예금자보호 한도 5,000만 원",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,458",
+      likes: 98,
+      placeholder: "\uc608\uae08\uc790\ubcf4\ud638 \ud55c\ub3c4\uac00 5,000\ub9cc \uc6d0\uc778 \uac83, \uc54c\uace0 \uacc4\uc168\ub098\uc694?",
+      keys: {
+        liked: "wt3_ep17_liked",
+        likeCount: "wt3_ep17_like_count",
+        comments: "wt3_ep17_comments"
+      }
+    },
+    "18": {
+      badge: "EP.18",
+      titleHtml: "3월<br>11일",
+      pickK: "2부 · 18화",
+      part: "2부 · 11~20화",
+      pickTitle: "3월 11일",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,431",
+      likes: 96,
+      placeholder: "3\uc6d4 11\uc77c, \uc9c0\uc9c4 \uacf5\ud3ec\uc5d0 \uc5ec\ub7ec\ubd84\uc774\ub77c\uba74 \ud314\uc558\uc744\uae4c\uc694?",
+      keys: {
+        liked: "wt3_ep18_liked",
+        likeCount: "wt3_ep18_like_count",
+        comments: "wt3_ep18_comments"
+      }
+    },
+    "19": {
+      badge: "EP.19",
+      titleHtml: "8월<br>9일",
+      pickK: "2부 · 19화",
+      part: "2부 · 11~20화",
+      pickTitle: "8월 9일",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,407",
+      likes: 94,
+      placeholder: "8\uc6d4 9\uc77c, 1,684\uc5d0\uc11c \uc0b4 \uc218 \uc788\uc73c\uc2e0\uac00\uc694?",
+      keys: {
+        liked: "wt3_ep19_liked",
+        likeCount: "wt3_ep19_like_count",
+        comments: "wt3_ep19_comments"
+      }
+    },
+    "20": {
+      badge: "EP.20",
+      titleHtml: "청람자산운용",
+      pickK: "2부 · 20화",
+      part: "2부 · 11~20화",
+      pickTitle: "청람자산운용",
+      date: "2026.12.13",
+      star: "★ 9.9",
+      views: "1,388",
+      likes: 97,
+      placeholder: "2\ubd80 \uc644\uacb0. 500\uc5b5\uc744 \ub9e1\uc740 \uadf8\uc5d0\uac8c \ud0dc\uac15\uc774 30\ud37c\uc13c\ud2b8\ub97c \uc694\uad6c\ud588\uc2b5\ub2c8\ub2e4. 3\ubd80\uc5d0\uc11c \ubd59\uc2dc\ub2e4.",
+      keys: {
+        liked: "wt3_ep20_liked",
+        likeCount: "wt3_ep20_like_count",
+        comments: "wt3_ep20_comments"
+      }
     }
   };
 
-  var ORDER = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+  var ORDER = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"];
 
   function $(id) { return document.getElementById(id); }
   function read(key, fallback) {
@@ -3829,6 +6966,12 @@
     var open = epMenu.hidden;
     epMenu.hidden = !open;
     epBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      hint.classList.add("gone");
+      var bb = document.querySelector(".bottombar");
+      var need = epMenu.getBoundingClientRect().bottom - (window.innerHeight - (bb ? bb.offsetHeight : 0) - 8);
+      if (need > 0) window.scrollBy(0, need);
+    }
   });
   document.addEventListener("click", function (ev) {
     if (!epMenu.hidden && !epMenu.contains(ev.target)) closeMenu();
@@ -3857,6 +7000,7 @@
     });
     var d = EPS[ep];
     $("epBadge").textContent = d.badge;
+    $("epPart").textContent = d.part;
     $("epTitle").innerHTML = d.titleHtml;
     $("epDate").textContent = d.date;
     $("pkK").textContent = d.pickK;
@@ -3912,7 +7056,7 @@
     var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
     bar.style.width = (p * 100).toFixed(2) + "%";
     if (!hinted && window.scrollY > 260) { hint.classList.add("gone"); hinted = true; }
-    if (window.scrollY < 120) { hint.classList.remove("gone"); hinted = false; }
+    if (window.scrollY < 120 && epMenu.hidden) { hint.classList.remove("gone"); hinted = false; }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
